@@ -1,0 +1,32 @@
+<?xml version="1.0"?>
+<!--
+/**
+ * Copyright © Orangecat. All rights reserved.
+ * See COPYING.txt for license details.
+ */
+-->
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="urn:magento:framework:Acl/etc/acl.xsd">
+    <acl>
+        <resources>
+            <resource id="Magento_Backend::admin">
+                <resource id="Orangecat_Core::menu">
+                    <resource id="Orangecat_Faqs::faq_root" title="FAQs" translate="title" sortOrder="10">
+                        <resource id="Orangecat_Faqs::faq" title="FAQs" translate="title" sortOrder="10"/>
+                        <resource id="Orangecat_Faqs::category" title="FAQs Categories" translate="title" sortOrder="20"/>
+                        <resource id="Orangecat_Faqs::config_menu" title="Configuration" translate="title" sortOrder="1000"/>
+                        <resource id="Orangecat_Faqs::manual" title="User Manual" translate="title" sortOrder="1001"/>
+                    </resource>
+                </resource>
+
+                <resource id="Magento_Backend::stores">
+                    <resource id="Magento_Backend::stores_settings">
+                        <resource id="Magento_Config::config">
+                            <resource id="Orangecat_Faqs::config" title="FAQs Configuration" translate="title"/>
+                        </resource>
+                    </resource>
+                </resource>
+            </resource>
+        </resources>
+    </acl>
+</config>

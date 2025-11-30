@@ -1,0 +1,39 @@
+<?xml version="1.0"?>
+<!--
+/**
+ * Copyright © Orangecat. All rights reserved.
+ * Faqs Module - Category Edit Layout
+ */
+-->
+<page xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+      layout="admin-2columns-left"
+      xsi:noNamespaceSchemaLocation="urn:magento:framework:View/Layout/etc/page_configuration.xsd">
+    <update handle="editor"/>
+    <body>
+        <referenceContainer name="page.main.actions">
+            <block class="Magento\Backend\Block\Store\Switcher" name="store_switcher">
+                <action method="setStoreVarName">
+                    <argument name="store_var_name" xsi:type="string">store</argument>
+                </action>
+                <action method="setUseConfirm">
+                    <argument name="params" xsi:type="string">1</argument>
+                </action>
+            </block>
+        </referenceContainer>
+        <referenceContainer name="content">
+            <block class="Orangecat\Faqs\Block\Adminhtml\Category\Edit"
+                   name="faqs.faq.category.edit"
+                   template="Orangecat_Faqs::category/edit.phtml"/>
+            <block class="Magento\Backend\Block\Template"
+                   name="category.translate.ai.init"
+                   template="Orangecat_Faqs::category/translate-ai-init.phtml"/>
+        </referenceContainer>
+        <referenceContainer name="left"
+                            htmlClass="admin__scope-old"
+                            htmlTag="div">
+            <block class="Orangecat\Faqs\Block\Adminhtml\Category\Tree"
+                   name="faqs.faq.category.tree"
+                   template="Magento_Catalog::catalog/category/tree.phtml"/>
+        </referenceContainer>
+    </body>
+</page>

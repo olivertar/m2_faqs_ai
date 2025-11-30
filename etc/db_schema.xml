@@ -1,0 +1,164 @@
+<?xml version="1.0"?>
+<!--
+/**
+ * Copyright © Orangecat. All rights reserved.
+ * See COPYING.txt for license details.
+ */
+-->
+<schema xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="urn:magento:framework:Setup/Declaration/Schema/etc/schema.xsd">
+
+    <table name="faqs_faq" resource="default" engine="innodb" comment="FAQ Table">
+        <column xsi:type="int" name="faq_id" padding="10" unsigned="true" nullable="false" identity="true"
+                comment="FAQ ID"/>
+        <column xsi:type="int" name="enabled" padding="5" unsigned="false" nullable="true" identity="false"
+                comment="FAQ Enabled"/>
+        <column xsi:type="int" name="pdp" padding="5" unsigned="false" nullable="true" identity="false"
+                comment="FAQ Show in PDP"/>
+        <column xsi:type="int" name="in_feed" padding="5" unsigned="false" nullable="true" identity="false"
+                comment="FAQ Show in Feed"/>
+        <column xsi:type="timestamp" name="updated_at" on_update="true" nullable="true"/>
+        <column xsi:type="timestamp" name="created_at" on_update="false" nullable="true"/>
+        <constraint xsi:type="primary" referenceId="PRIMARY">
+            <column name="faq_id"/>
+        </constraint>
+    </table>
+
+    <table name="faqs_faq_store" resource="default" engine="innodb" comment="FAQ Store Specific Data">
+        <column xsi:type="int" name="faq_id" padding="10" unsigned="true" nullable="false" identity="false"
+                comment="FAQ ID"/>
+        <column xsi:type="smallint" name="store_id" padding="5" unsigned="true" nullable="false" identity="false"
+                comment="Store ID"/>
+        <column xsi:type="text" name="question" nullable="true" comment="Question"/>
+        <column xsi:type="text" name="answer" nullable="true" comment="Answer"/>
+        <constraint xsi:type="primary" referenceId="PRIMARY">
+            <column name="faq_id"/>
+            <column name="store_id"/>
+        </constraint>
+        <constraint xsi:type="foreign" referenceId="FAQS_FAQ_STORE_FAQ_ID_FAQS_FAQ_FAQ_ID"
+                    table="faqs_faq_store" column="faq_id" referenceTable="faqs_faq"
+                    referenceColumn="faq_id" onDelete="CASCADE"/>
+        <constraint xsi:type="foreign" referenceId="FAQS_FAQ_STORE_STORE_ID_STORE_STORE_ID"
+                    table="faqs_faq_store" column="store_id" referenceTable="store"
+                    referenceColumn="store_id" onDelete="CASCADE"/>
+        <index referenceId="FAQS_FAQ_STORE_FAQ_ID" indexType="btree">
+            <column name="faq_id"/>
+        </index>
+        <index referenceId="FAQS_FAQ_STORE_STORE_ID" indexType="btree">
+            <column name="store_id"/>
+        </index>
+    </table>
+
+    <table name="faqs_category" resource="default" engine="innodb" comment="Category Table">
+        <column xsi:type="int" name="category_id" padding="10" unsigned="true" nullable="false" identity="true"
+                comment="Category ID"/>
+        <column xsi:type="int" name="enabled" padding="11" unsigned="false" nullable="true" identity="false"
+                comment="Category Enabled"/>
+        <column xsi:type="int" name="parent_id" padding="11" unsigned="false" nullable="true" identity="false"
+                comment="Category Parent Id"/>
+        <column xsi:type="varchar" name="path" nullable="true" length="255" comment="Category Path"/>
+        <column xsi:type="int" name="position" padding="11" unsigned="false" nullable="true" identity="false"
+                comment="Category Position"/>
+        <column xsi:type="int" name="level" padding="11" unsigned="false" nullable="true" identity="false"
+                comment="Category Level"/>
+        <column xsi:type="int" name="children_count" padding="11" unsigned="false" nullable="true" identity="false"
+                comment="Category Children Count"/>
+        <column xsi:type="timestamp" name="updated_at" on_update="false" nullable="true"/>
+        <column xsi:type="timestamp" name="created_at" on_update="false" nullable="true"/>
+        <constraint xsi:type="primary" referenceId="PRIMARY">
+            <column name="category_id"/>
+        </constraint>
+    </table>
+
+    <table name="faqs_category_store" resource="default" engine="innodb" comment="FAQ Category Store Specific Data">
+        <column xsi:type="int" name="category_id" padding="10" unsigned="true" nullable="false" identity="false"
+                comment="Category ID"/>
+        <column xsi:type="smallint" name="store_id" padding="5" unsigned="true" nullable="false" identity="false"
+                comment="Store ID"/>
+        <column xsi:type="varchar" name="name" nullable="true" length="255" comment="Category Name"/>
+        <column xsi:type="varchar" name="url_key" nullable="true" length="255" comment="Category URL Key"/>
+        <column xsi:type="text" name="description" nullable="true" comment="Category Description"/>
+        <column xsi:type="varchar" name="meta_title" nullable="true" length="255" comment="Category Meta Title"/>
+        <column xsi:type="text" name="meta_description" nullable="true" comment="Category Meta Description"/>
+        <column xsi:type="text" name="meta_keywords" nullable="true" comment="Category Meta Keywords"/>
+        <column xsi:type="text" name="meta_robots" nullable="true" comment="Category Meta Robots"/>
+        <constraint xsi:type="primary" referenceId="PRIMARY">
+            <column name="category_id"/>
+            <column name="store_id"/>
+        </constraint>
+        <constraint xsi:type="foreign" referenceId="FAQS_CATEGORY_STORE_CATEGORY_ID_FAQS_CATEGORY_CATEGORY_ID"
+                    table="faqs_category_store" column="category_id" referenceTable="faqs_category"
+                    referenceColumn="category_id" onDelete="CASCADE"/>
+        <constraint xsi:type="foreign" referenceId="FAQS_CATEGORY_STORE_STORE_ID_STORE_STORE_ID"
+                    table="faqs_category_store" column="store_id" referenceTable="store"
+                    referenceColumn="store_id" onDelete="CASCADE"/>
+        <index referenceId="FAQS_CATEGORY_STORE_CATEGORY_ID" indexType="btree">
+            <column name="category_id"/>
+        </index>
+        <index referenceId="FAQS_CATEGORY_STORE_STORE_ID" indexType="btree">
+            <column name="store_id"/>
+        </index>
+        <index referenceId="FAQS_CATEGORY_STORE_URL_KEY_STORE_ID" indexType="btree">
+            <column name="url_key"/>
+            <column name="store_id"/>
+        </index>
+    </table>
+
+    <table name="faqs_faq_category" resource="default" engine="innodb" comment="Category To FAQ Link Table">
+        <column xsi:type="int" name="category_id" padding="10" unsigned="true" nullable="false" identity="false"
+                comment="Category ID"/>
+        <column xsi:type="int" name="faq_id" padding="10" unsigned="true" nullable="false" identity="false"
+                comment="FAQ ID"/>
+        <column xsi:type="int" name="position" padding="11" unsigned="false" nullable="false" identity="false"
+                default="0" comment="Position"/>
+        <constraint xsi:type="primary" referenceId="PRIMARY">
+            <column name="category_id"/>
+            <column name="faq_id"/>
+        </constraint>
+        <constraint xsi:type="foreign" referenceId="FAQS_FAQ_CATEG_CATEG_ID_FAQS_CATEG_CATEG_ID"
+                    table="faqs_faq_category" column="category_id" referenceTable="faqs_category"
+                    referenceColumn="category_id" onDelete="CASCADE"/>
+        <constraint xsi:type="foreign" referenceId="FAQS_FAQ_CATEGORY_FAQ_ID_CG_FAQS_FAQ_FAQ_ID"
+                    table="faqs_faq_category" column="faq_id" referenceTable="faqs_faq" referenceColumn="faq_id"
+                    onDelete="CASCADE"/>
+        <constraint xsi:type="unique" referenceId="FAQS_FAQ_CATEGORY_CATEGORY_ID_FAQ_ID">
+            <column name="category_id"/>
+            <column name="faq_id"/>
+        </constraint>
+        <index referenceId="FAQS_FAQ_CATEGORY_CATEGORY_ID" indexType="btree">
+            <column name="category_id"/>
+        </index>
+        <index referenceId="FAQS_FAQ_CATEGORY_FAQ_ID" indexType="btree">
+            <column name="faq_id"/>
+        </index>
+    </table>
+
+    <table name="faqs_faq_product" resource="default" engine="innodb" comment="FAQ To Product Link Table">
+        <column xsi:type="int" name="faq_id" padding="10" unsigned="true" nullable="false" identity="false"
+                comment="FAQ ID"/>
+        <column xsi:type="int" name="entity_id" padding="10" unsigned="true" nullable="false" identity="false"
+                comment="Entity ID"/>
+        <column xsi:type="int" name="position" padding="11" unsigned="false" nullable="false" identity="false"
+                default="0" comment="Position"/>
+        <constraint xsi:type="primary" referenceId="PRIMARY">
+            <column name="faq_id"/>
+            <column name="entity_id"/>
+        </constraint>
+        <constraint xsi:type="foreign" referenceId="FAQS_FAQ_PRODUCT_FAQ_ID_FAQS_FAQ_FAQ_ID"
+                    table="faqs_faq_product" column="faq_id" referenceTable="faqs_faq" referenceColumn="faq_id"
+                    onDelete="CASCADE"/>
+        <constraint xsi:type="foreign" referenceId="FAQS_FAQ_PROD_ENTITY_ID_CAT_PRD_ENTITY_ENTITY_ID"
+                    table="faqs_faq_product" column="entity_id" referenceTable="catalog_product_entity"
+                    referenceColumn="entity_id" onDelete="CASCADE"/>
+        <constraint xsi:type="unique" referenceId="FAQS_FAQ_PRODUCT_FAQ_ID_ENTITY_ID">
+            <column name="faq_id"/>
+            <column name="entity_id"/>
+        </constraint>
+        <index referenceId="FAQS_FAQ_PRODUCT_FAQ_ID" indexType="btree">
+            <column name="faq_id"/>
+        </index>
+        <index referenceId="FAQS_FAQ_PRODUCT_ENTITY_ID" indexType="btree">
+            <column name="entity_id"/>
+        </index>
+    </table>
+</schema>

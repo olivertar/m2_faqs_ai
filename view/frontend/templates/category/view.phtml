@@ -1,0 +1,85 @@
+<?php
+/**
+ * @var \Orangecat\Faqs\Block\Category\View $block
+ */
+$category = $block->getCategory();
+$faqs = $block->getFaqs();
+?>
+
+<div class="faqs-category-view">
+    <?php if ($category): ?>
+        <div class="category-header">
+            <h1 class="category-title"><?= $escaper->escapeHtml($category->getData('name')) ?></h1>
+            
+            <?php if ($description = $category->getData('description')): ?>
+                <div class="category-description">
+                    <?= /* @noEscape */ $description ?>
+                </div>
+            <?php endif; ?>
+        </div>
+
+        <?php if ($faqs && $faqs->getSize() > 0): ?>
+            <div class="faqs-list">
+                <p class="faqs-count">
+                    <?= $escaper->escapeHtml(
+                        __('Showing %1-%2 of %3 FAQs',
+                        $faqs->getFirstItem() ? $faqs->getCurPage() * $faqs->getPageSize() - $faqs->getPageSize() + 1 : 0,
+                        min($faqs->getCurPage() * $faqs->getPageSize(), $faqs->getSize()),
+                        $faqs->getSize()
+                    )) ?>
+                </p>
+
+                <?php foreach ($faqs as $faq): ?>
+                    <article class="faq-item" itemscope itemtype="https://schema.org/Question">
+                        <h3 class="faq-question" itemprop="name">
+                            <button type="button" class="faq-toggle" aria-expanded="false">
+                                <span class="toggle-icon">›</span>
+                                <?= $escaper->escapeHtml($faq->getQuestion()) ?>
+                            </button>
+                        </h3>
+                        <div class="faq-answer" itemprop="acceptedAnswer" itemscope itemtype="https://schema.org/Answer" style="display:none;">
+                            <div itemprop="text">
+                                <?= /* @noEscape */ $faq->getData('answer') ?>
+                            </div>
+                        </div>
+                    </article>
+                <?php endforeach; ?>
+            </div>
+
+            <?php // Pagination ?>
+            <?php if ($faqs->getSize() > $faqs->getPageSize()): ?>
+                <div class="faqs-pagination">
+                    <?= $block->getPagerHtml() ?>
+                </div>
+            <?php endif; ?>
+
+        <?php else: ?>
+            <p class="no-faqs"><?= $escaper->escapeHtml(__('No FAQs found in this category.')) ?></p>
+        <?php endif; ?>
+
+    <?php else: ?>
+        <p class="error"><?= $escaper->escapeHtml(__('Category not found.')) ?></p>
+    <?php endif; ?>
+</div>
+
+<?php // Structured Data - FAQPage ?>
+<?php if ($structuredData = $block->getStructuredData()): ?>
+    <script type="application/ld+json">
+        <?= /* @noEscape */ $structuredData ?>
+    </script>
+<?php endif; ?>
+
+<?php // Structured Data - Breadcrumbs ?>
+<?php if ($breadcrumbData = $block->getBreadcrumbStructuredData()): ?>
+    <script type="application/ld+json">
+        <?= /* @noEscape */ $breadcrumbData ?>
+    </script>
+<?php endif; ?>
+
+<script type="text/x-magento-init">
+{
+    ".faqs-category-view": {
+        "Orangecat_Faqs/js/faq-toggle": {}
+    }
+}
+</script>

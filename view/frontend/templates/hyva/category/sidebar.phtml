@@ -1,0 +1,21 @@
+<?php
+/**
+ * Hyva-specific FAQ Category Sidebar
+ * @var \Orangecat\Faqs\Block\Category\View $block
+ */
+$categoryTree = $block->getCategoryTree();
+?>
+
+<div class="faqs-sidebar card my-4">
+    <h3 class="title text-md md:text-lg font-semibold mb-4 pb-3 border-b border-gray-200">
+        <?= $escaper->escapeHtml(__('FAQ Categories')) ?>
+    </h3>
+    
+    <?php if (!empty($categoryTree)): ?>
+        <nav class="category-tree" aria-label="FAQ Categories">
+            <?= /* @noEscape */ $block->renderSidebarTreeHyva($categoryTree) ?>
+        </nav>
+    <?php else: ?>
+        <p class="text-gray-600 text-sm"><?= $escaper->escapeHtml(__('No categories available.')) ?></p>
+    <?php endif; ?>
+</div>

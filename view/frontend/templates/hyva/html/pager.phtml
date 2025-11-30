@@ -1,0 +1,110 @@
+<?php
+/**
+ * Custom Pager for FAQ Module - Hyva Theme
+ * @var \Magento\Theme\Block\Html\Pager $block
+ * @var \Magento\Framework\Escaper $escaper
+ */
+
+$pagerItemClass = "btn btn-secondary border-1 border-gray-300 rounded-3xl p-2 text-sm min-w-9.5";
+?>
+<?php if ($block->getCollection()->getSize()): ?>
+    <div class="flex items-center justify-center gap-2 pager">
+        <?php if ($block->getLastPageNum() > 1): ?>
+            <nav class="flex gap-1 items-center" aria-label="pagination">
+                <!-- Previous Button -->
+                <a
+                    href="<?= $escaper->escapeUrl($block->getPreviousPageUrl()) ?>"
+                    class="<?= $escaper->escapeHtmlAttr($pagerItemClass) ?> <?= $block->isFirstPage() ? 'opacity-50 pointer-events-none' : '' ?>"
+                    <?php if ($block->isFirstPage()): ?>
+                        aria-disabled="true"
+                        tabindex="-1"
+                    <?php endif; ?>
+                    aria-label="<?= $escaper->escapeHtmlAttr(__('Previous Page')) ?>"
+                >
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"/>
+                    </svg>
+                </a>
+
+                <!-- Page Numbers -->
+                <ol class="inline-flex gap-1">
+                    <?php if ($block->canShowFirst()): ?>
+                        <li class="item">
+                            <a
+                                href="<?= $escaper->escapeUrl($block->getFirstPageUrl()) ?>"
+                                class="<?= $escaper->escapeHtmlAttr($pagerItemClass) ?>"
+                                aria-label="<?= $escaper->escapeHtml(__('Page') . ' 1') ?>"
+                            >1</a>
+                        </li>
+                    <?php endif; ?>
+
+                    <?php if ($block->canShowPreviousJump()): ?>
+                        <li class="item">
+                            <a
+                                href="<?= $escaper->escapeUrl($block->getPreviousJumpUrl()) ?>"
+                                class="<?= $escaper->escapeHtmlAttr($pagerItemClass) ?>"
+                                aria-label="<?= $escaper->escapeHtmlAttr(__('Skip to page %1', $block->getPreviousJumpPage())) ?>"
+                            >...</a>
+                        </li>
+                    <?php endif; ?>
+
+                    <?php foreach ($block->getFramePages() as $page): ?>
+                        <?php
+                            $isLargerThanContainer =
+                                $page > ($block->getCurrentPage() + ($block->isFirstPage() ? 3 : 2)) ||
+                                $page < ($block->getCurrentPage() - ($block->isLastPage() ? 3 : 2));
+                            //$displayClasses = $isLargerThanContainer ? ' hidden sm:block' : '';
+                        ?>
+                        <li class="item">
+                            <a
+                                href="<?= $escaper->escapeUrl($block->getPageUrl($page)) ?>"
+                                class="btn btn-secondary border-1 border-gray-300 rounded-3xl p-2 text-sm min-w-9.5"
+                                <?php if ($block->isPageCurrent($page)): ?>
+                                    aria-current="page"
+                                    aria-label="<?= $escaper->escapeHtml(__('You\'re currently reading page')) ?>"
+                                <?php else: ?>
+                                    aria-label="<?= $escaper->escapeHtml(__('Page') . ' ' . $page) ?>"
+                                <?php endif; ?>
+                            ><?= $escaper->escapeHtml($page) ?></a>
+                        </li>
+                    <?php endforeach; ?>
+
+                    <?php if ($block->canShowNextJump()): ?>
+                        <li class="item">
+                            <a
+                                href="<?= $escaper->escapeUrl($block->getNextJumpUrl()) ?>"
+                                class="<?= $escaper->escapeHtmlAttr($pagerItemClass) ?>"
+                                aria-label="<?= $escaper->escapeHtmlAttr(__('Skip to page %1', $block->getNextJumpPage())) ?>"
+                            >...</a>
+                        </li>
+                    <?php endif; ?>
+
+                    <?php if ($block->canShowLast()): ?>
+                        <li class="item">
+                            <a
+                                href="<?= $escaper->escapeUrl($block->getLastPageUrl()) ?>"
+                                class="<?= $escaper->escapeHtmlAttr($pagerItemClass) ?>"
+                                aria-label="<?= $escaper->escapeHtml(__('Page') . ' ' . $block->getLastPageNum()) ?>"
+                            ><?= $escaper->escapeHtml($block->getLastPageNum()) ?></a>
+                        </li>
+                    <?php endif; ?>
+                </ol>
+
+                <!-- Next Button -->
+                <a
+                    href="<?= $escaper->escapeUrl($block->getNextPageUrl()) ?>"
+                    class="<?= $escaper->escapeHtmlAttr($pagerItemClass) ?> <?= $block->isLastPage() ? 'opacity-50 pointer-events-none' : '' ?>"
+                    <?php if ($block->isLastPage()): ?>
+                        aria-disabled="true"
+                        tabindex="-1"
+                    <?php endif; ?>
+                    aria-label="<?= $escaper->escapeHtmlAttr(__('Next Page')) ?>"
+                >
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/>
+                    </svg>
+                </a>
+            </nav>
+        <?php endif; ?>
+    </div>
+<?php endif; ?>

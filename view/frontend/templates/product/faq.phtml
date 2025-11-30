@@ -1,0 +1,42 @@
+<?php
+/**
+ * @var \Orangecat\Faqs\Block\Product\Faq $block
+ * @var \Magento\Framework\Escaper $escaper
+ */
+$faqs = $block->getFaqs();
+
+// Only render if there are FAQs (canShowTab check)
+if (!$block->canShowTab()) {
+    return;
+}
+?>
+
+<div class="product-faqs-accordion">
+    <?php foreach ($faqs as $faq): ?>
+        <article class="faq-item" itemscope itemtype="https://schema.org/Question">
+            <h3 class="faq-question" itemprop="name">
+                <button type="button" class="faq-toggle" aria-expanded="false">
+                    <span class="toggle-icon">›</span>
+                    <?= $escaper->escapeHtml($faq->getQuestion()) ?>
+                </button>
+            </h3>
+            <div class="faq-answer" 
+                itemprop="acceptedAnswer" 
+                itemscope 
+                itemtype="https://schema.org/Answer" 
+                style="display:none;">
+                <div itemprop="text">
+                    <?= /* @noEscape */ $faq->getData('answer') ?>
+                </div>
+            </div>
+        </article>
+    <?php endforeach; ?>
+</div>
+
+<script type="text/x-magento-init">
+{
+    ".product-faqs-accordion": {
+        "Orangecat_Faqs/js/faq-toggle": {}
+    }
+}
+</script>

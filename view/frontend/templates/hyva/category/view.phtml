@@ -1,0 +1,92 @@
+<?php
+/**
+ * @var \Orangecat\Faqs\Block\Category\View $block
+ */
+$category = $block->getCategory();
+$faqs = $block->getFaqs();
+?>
+
+<div class="faqs-category-view" x-data="faqAccordion()">
+    <?php if ($category): ?>
+        <div class="category-header mb-8">
+            <h1 class="text-3xl font-semibold mb-4"><?= $escaper->escapeHtml($category->getData('name')) ?></h1>
+            
+            <?php if ($description = $category->getData('description')): ?>
+                <div class="category-description text-gray-600 leading-relaxed">
+                    <?= /* @noEscape */ $description ?>
+                </div>
+            <?php endif; ?>
+        </div>
+
+        <?php if ($faqs && $faqs->getSize() > 0): ?>
+            <div class="faqs-list">
+                <!--
+                <p class="text-gray-600 mb-5">
+                    <?= __(
+                        'Showing %1-%2 of %3 FAQs',
+                        $faqs->getFirstItem() ? $faqs->getCurPage() * $faqs->getPageSize() - $faqs->getPageSize() + 1 : 0,
+                        min($faqs->getCurPage() * $faqs->getPageSize(), $faqs->getSize()),
+                        $faqs->getSize()
+                    ) ?>
+                </p>-->
+
+                <?php foreach ($faqs as $index => $faq): ?>
+                    <?php $faqId = 'faq-' . $faq->getId(); ?>
+                    <article class="faq-item border-b border-gray-300" itemscope itemtype="https://schema.org/Question">
+                        <h3 class="m-0">
+                            <button 
+                                type="button" 
+                                class="faq-toggle bg-transparent hover:bg-gray-100 border-0 cursor-pointer text-left w-full p-2.5 text-base font-semibold text-gray-800 flex items-center gap-2"
+                                @click="toggle('<?= $escaper->escapeHtmlAttr($faqId) ?>')"
+                                :aria-expanded="isOpen('<?= $escaper->escapeHtmlAttr($faqId) ?>').toString()"
+                            >
+                                <span class="toggle-icon text-blue-600 text-xl font-bold flex-shrink-0 mr-2 inline-block transition-transform duration-300 ease-in-out" :class="{ 'rotate-90': isOpen('<?= $escaper->escapeHtmlAttr($faqId) ?>') }">›</span>
+                                <?= $escaper->escapeHtml($faq->getQuestion()) ?>
+                            </button>
+                        </h3>
+                        <div 
+                            class="faq-answer py-3 px-3 p-5 bg-gray-50 border-t-2 border-blue-600 leading-relaxed text-gray-600" 
+                            itemprop="acceptedAnswer" 
+                            itemscope 
+                            itemtype="https://schema.org/Answer"
+                            x-show="isOpen('<?= $escaper->escapeHtmlAttr($faqId) ?>')"
+                            x-collapse
+                            style="display: none;"
+                        >
+                            <div itemprop="text">
+                                <?= /* @noEscape */ $faq->getData('answer') ?>
+                            </div>
+                        </div>
+                    </article>
+                <?php endforeach; ?>
+            </div>
+
+            <?php // Pagination ?>
+            <?php if ($faqs->getSize() > $faqs->getPageSize()): ?>
+                <div class="faqs-pagination mt-8 text-center">
+                    <?= $block->getPagerHtml() ?>
+                </div>
+            <?php endif; ?>
+
+        <?php else: ?>
+            <p class="text-gray-600"><?= $escaper->escapeHtml(__('No FAQs found in this category.')) ?></p>
+        <?php endif; ?>
+
+    <?php else: ?>
+        <p class="text-red-600"><?= $escaper->escapeHtml(__('Category not found.')) ?></p>
+    <?php endif; ?>
+</div>
+
+<?php // Structured Data - FAQPage ?>
+<?php if ($structuredData = $block->getStructuredData()): ?>
+    <script type="application/ld+json">
+        <?= /* @noEscape */ $structuredData ?>
+    </script>
+<?php endif; ?>
+
+<?php // Structured Data - Breadcrumbs ?>
+<?php if ($breadcrumbData = $block->getBreadcrumbStructuredData()): ?>
+    <script type="application/ld+json">
+        <?= /* @noEscape */ $breadcrumbData ?>
+    </script>
+<?php endif; ?>

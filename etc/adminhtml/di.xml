@@ -1,0 +1,70 @@
+<?xml version="1.0"?>
+<!--
+/**
+ * Copyright © Orangecat. All rights reserved.
+ * See COPYING.txt for license details.
+ */
+-->
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="urn:magento:framework:ObjectManager/etc/config.xsd">
+    <type name="Magento\Ui\Model\Export\MetadataProvider">
+        <arguments>
+            <argument name="data" xsi:type="array">
+                <item name="faqs_faq_listing" xsi:type="array">
+                    <item name="created_at" xsi:type="string">created_at</item>
+                    <item name="updated_at" xsi:type="string">updated_at</item>
+                </item>
+            </argument>
+        </arguments>
+    </type>
+
+    <!-- Import/Export Sample File Provider Configuration -->
+    <type name="Magento\ImportExport\Model\Import\SampleFileProvider">
+        <arguments>
+            <argument name="samples" xsi:type="array">
+                <item name="faqs" xsi:type="string">Orangecat_Faqs</item>
+            </argument>
+        </arguments>
+    </type>
+
+    <!-- Virtual Collection Factory -->
+    <virtualType name="Orangecat\Faqs\Ui\DataProvider\Faq\Listing\CollectionFactory" type="Magento\Framework\View\Element\UiComponent\DataProvider\CollectionFactory">
+        <arguments>
+            <argument name="collections" xsi:type="array">
+                <item name="faqs_faq_listing_data_source" xsi:type="string">Orangecat\Faqs\Model\ResourceModel\Faq\Grid\Collection</item>
+            </argument>
+        </arguments>
+    </virtualType>
+
+    <!-- Virtual Reporting -->
+    <virtualType name="Orangecat\Faqs\Ui\DataProvider\Faq\Listing\Reporting" type="Magento\Framework\View\Element\UiComponent\DataProvider\Reporting">
+        <arguments>
+            <argument name="collectionFactory" xsi:type="object">Orangecat\Faqs\Ui\DataProvider\Faq\Listing\CollectionFactory</argument>
+        </arguments>
+    </virtualType>
+
+    <!-- Virtual Data Provider -->
+    <virtualType name="Orangecat\Faqs\Ui\DataProvider\Faq\Listing\DataProvider" type="Magento\Framework\View\Element\UiComponent\DataProvider\DataProvider">
+        <arguments>
+            <argument name="reporting" xsi:type="object">Orangecat\Faqs\Ui\DataProvider\Faq\Listing\Reporting</argument>
+        </arguments>
+    </virtualType>
+
+    <!-- Logger Configuration -->
+    <type name="Orangecat\Faqs\Logger\FeedLogger">
+        <arguments>
+            <argument name="name" xsi:type="string">faqs_feed</argument>
+            <argument name="handlers" xsi:type="array">
+                <item name="default" xsi:type="object">Orangecat\Faqs\Logger\Handler</item>
+            </argument>
+        </arguments>
+    </type>
+
+    <!-- Feed Generator Dependency Injection -->
+    <type name="Orangecat\Faqs\Model\FeedGenerator">
+        <arguments>
+            <argument name="logger" xsi:type="object">Orangecat\Faqs\Logger\FeedLogger</argument>
+        </arguments>
+    </type>
+
+</config>

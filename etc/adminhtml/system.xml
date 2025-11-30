@@ -1,0 +1,100 @@
+<?xml version="1.0"?>
+<!--
+/**
+ * Copyright © Orangecat. All rights reserved.
+ * See COPYING.txt for license details.
+ */
+-->
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Config:etc/system.xsd">
+    <system>
+        <tab id="orangecat" translate="label" sortOrder="1000" class="orangecat-tab">
+            <label>Orange Cat</label>
+        </tab>
+        <section id="faqs" translate="label" type="text" sortOrder="700" showInDefault="1" showInWebsite="1"
+                 showInStore="1">
+            <class>separator-top</class>
+            <label>FAQs</label>
+            <tab>orangecat</tab>
+            <resource>Orangecat_Faqs::config</resource>
+            <group id="general" translate="label" type="text" sortOrder="10" showInDefault="1" showInWebsite="1"
+                   showInStore="1">
+                <label>General</label>
+                <field id="manual_link" translate="label" sortOrder="0" showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>User Manual</label>
+                    <frontend_model>Orangecat\Faqs\Block\Adminhtml\System\Config\ManualLink</frontend_model>
+                </field>
+                <field id="enabled_faqpage" translate="label" type="select" sortOrder="10" showInDefault="1"
+                       showInWebsite="1" showInStore="1" canRestore="1">
+                    <label>Enable FAQ Page</label>
+                    <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+                </field>
+                <field id="enabled_faqfeed" translate="label" type="select" sortOrder="20" showInDefault="1"
+                       showInWebsite="1" showInStore="1" canRestore="1">
+                    <label>Enable FAQ Feed</label>
+                    <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+                </field>
+                <field id="enabled_faqpdp" translate="label" type="select" sortOrder="30" showInDefault="1"
+                       showInWebsite="1" showInStore="1" canRestore="1">
+                    <label>Enable FAQ PDP</label>
+                    <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+                </field>
+            </group>
+            <group id="faqpage" translate="label" type="text" sortOrder="20" showInDefault="1" showInWebsite="1"
+                   showInStore="1">
+                <label>FAQ Section</label>
+                <field id="name" translate="label" type="text" sortOrder="10" showInDefault="1"
+                       showInWebsite="1" showInStore="1" canRestore="1">
+                    <label>Section FAQs Title</label>
+                </field>
+                <field id="path" translate="label" type="text" sortOrder="20" showInDefault="1" showInWebsite="1"
+                       showInStore="1" canRestore="1">
+                    <label>Path</label>
+                    <validate>validate-alphanum</validate>
+                </field>
+                <field id="url_suffix" translate="label comment" type="text" sortOrder="30" showInDefault="1"
+                       showInWebsite="1" showInStore="1" canRestore="1">
+                    <label>URL Suffix</label>
+                    <comment>Leave empty for no suffix. Default: html</comment>
+                    <validate>validate-alphanum</validate>
+                </field>
+                <field id="display_mode" translate="label comment" type="select" sortOrder="35" showInDefault="1"
+                       showInWebsite="1" showInStore="1" canRestore="1">
+                    <label>Display Mode</label>
+                    <comment>Single Page: All FAQs on one page (recommended for &lt; 50 FAQs). Multi Page: Separate pages per category (recommended for &gt; 50 FAQs).</comment>
+                    <source_model>Orangecat\Faqs\Model\Config\Source\DisplayMode</source_model>
+                </field>
+                <field id="faqs_per_page" translate="label comment" type="text" sortOrder="36" showInDefault="1"
+                       showInWebsite="1" showInStore="1" canRestore="1">
+                    <label>FAQs Per Page</label>
+                    <comment>Number of FAQs to display per page in Multi Page mode. Default: 10</comment>
+                    <validate>validate-number validate-greater-than-zero</validate>
+                    <depends>
+                        <field id="display_mode">multipage</field>
+                    </depends>
+                </field>
+                <field id="intro_cms_block" translate="label comment" type="select" sortOrder="37" showInDefault="1"
+                       showInWebsite="1" showInStore="1" canRestore="1">
+                    <label>Intro CMS Block</label>
+                    <comment>Select a CMS block to display as intro text on the FAQ index page. Leave empty to show no intro text.</comment>
+                    <source_model>Orangecat\Faqs\Model\Config\Source\CmsBlock</source_model>
+                </field>
+                <field id="link_label" translate="label comment" type="text" sortOrder="38" showInDefault="1"
+                       showInWebsite="1" showInStore="1" canRestore="1">
+                    <label>Link Label</label>
+                    <comment>Label for FAQ link in header and footer. Leave empty to use "Section FAQs Title".</comment>
+                </field>
+                <field id="toplinks" translate="label" type="select" sortOrder="40" showInDefault="1"
+                       showInWebsite="1" showInStore="1" canRestore="1">
+                    <label>Show FAQ Link in Top Menu</label>
+                    <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+                </field>
+                <field id="footer" translate="label" type="select" sortOrder="50" showInDefault="1"
+                       showInWebsite="1" showInStore="1" canRestore="1">
+                    <label>Show FAQ Link in Footer Links</label>
+                    <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+                </field>
+            </group>
+        </section>
+    </system>
+</config>

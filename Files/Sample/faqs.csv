@@ -1,0 +1,3 @@
+faq_id,store_ids,enabled,pdp,in_feed,question,answer,skus
+,1,1,1,"Can I use it to do X?","Yes. X and Y"
+,1,1,1,1,"Could it improve?","<p>There is always room for improvement</p><p>try it!</p>"

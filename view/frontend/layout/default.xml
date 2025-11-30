@@ -1,0 +1,24 @@
+<?xml version="1.0"?>
+<!--
+/**
+ * Copyright © Orangecat. All rights reserved.
+ * See LICENSE.txt for license details.
+ */
+-->
+<page xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:framework:View/Layout/etc/page_configuration.xsd">
+    <body>
+        <!-- Add FAQ link to footer -->
+        <referenceBlock name="footer_links">
+            <block class="Magento\Framework\View\Element\Html\Link" 
+                   name="faqs-footer-link" 
+                   ifconfig="faqs/faqpage/footer"
+                   after="-">
+                <arguments>
+                    <argument name="label" xsi:type="helper" helper="Orangecat\Faqs\Helper\Data::getLinkLabel"/>
+                    <argument name="path" xsi:type="helper" 
+                              helper="Orangecat\Faqs\Helper\Data::getRoute"/>
+                </arguments>
+            </block>
+        </referenceBlock>
+    </body>
+</page>

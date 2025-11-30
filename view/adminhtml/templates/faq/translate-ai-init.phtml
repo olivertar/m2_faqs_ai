@@ -1,0 +1,15 @@
+<?php
+/**
+ * @var $block \Magento\Backend\Block\Template
+ */
+$translateUrl = $block->getUrl('faqs/faq/translate');
+?>
+<script>
+require([
+    'Orangecat_Faqs/js/faq-translate-ai'
+], function(faqTranslateAi) {
+    'use strict';
+    
+    faqTranslateAi.init('<?= $escaper->escapeJs($translateUrl) ?>');
+});
+</script>

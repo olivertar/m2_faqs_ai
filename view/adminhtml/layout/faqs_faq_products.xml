@@ -1,0 +1,26 @@
+<?xml version="1.0"?>
+<!--
+/**
+ * Copyright © Orangecat. All rights reserved.
+ * See COPYING.txt for license details.
+ */
+-->
+<layout xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="urn:magento:framework:View/Layout/etc/layout_generic.xsd">
+    <container name="root" label="Root">
+        <block class="Orangecat\Faqs\Block\Adminhtml\Faq\Edit\Tab\Product"
+               name="faq.edit.tab.product"
+               cacheable="false"/>
+        <block class="Magento\Backend\Block\Widget\Grid\Serializer"
+               name="product_grid_serializer"
+               cacheable="false">
+            <arguments>
+                <argument name="input_names" xsi:type="string">position</argument>
+                <argument name="grid_block" xsi:type="string">faq.edit.tab.product</argument>
+                <argument name="callback" xsi:type="string">getSelectedProducts</argument>
+                <argument name="input_element_name" xsi:type="string">products</argument>
+                <argument name="reload_param_name" xsi:type="string">faq_products</argument>
+            </arguments>
+        </block>
+    </container>
+</layout>

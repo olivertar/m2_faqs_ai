@@ -1,0 +1,81 @@
+<?php
+/**
+ * Alpine.js Plugin for FAQ Toggle
+ * Provides faqAccordion component for expand/collapse functionality
+ */
+?>
+<script>
+(() => {
+    const faqTogglePlugin = (alpine) => {
+        // Register the faqAccordion component
+        alpine.data('faqAccordion', () => ({
+            openItems: [],
+
+            toggle(itemId) {
+                const index = this.openItems.indexOf(itemId);
+                if (index > -1) {
+                    this.openItems.splice(index, 1);
+                } else {
+                    this.openItems.push(itemId);
+                }
+            },
+
+            isOpen(itemId) {
+                return this.openItems.includes(itemId);
+            }
+        }));
+
+        // Register custom collapse directive with smooth animations
+        alpine.directive('faq-collapse', (el, { expression }, { effect, evaluateLater }) => {
+            const duration = 300;
+            let isOpen = evaluateLater(expression);
+
+            effect(() => {
+                isOpen(value => {
+                    if (value) {
+                        // Open
+                        el.style.display = 'block';
+                        el.style.height = '0px';
+                        el.style.overflow = 'hidden';
+                        
+                        // Force reflow
+                        el.offsetHeight;
+                        
+                        const targetHeight = el.scrollHeight;
+                        el.style.transition = `height ${duration}ms ease`;
+                        el.style.height = targetHeight + 'px';
+                        
+                        setTimeout(() => {
+                            el.style.height = '';
+                            el.style.overflow = '';
+                            el.style.transition = '';
+                        }, duration);
+                    } else {
+                        // Close
+                        const currentHeight = el.scrollHeight;
+                        el.style.height = currentHeight + 'px';
+                        el.style.overflow = 'hidden';
+                        
+                        // Force reflow
+                        el.offsetHeight;
+                        
+                        el.style.transition = `height ${duration}ms ease`;
+                        el.style.height = '0px';
+                        
+                        setTimeout(() => {
+                            el.style.display = 'none';
+                            el.style.height = '';
+                            el.style.overflow = '';
+                            el.style.transition = '';
+                        }, duration);
+                    }
+                });
+            });
+        });
+    };
+
+    document.addEventListener("alpine:init", () => {
+        window.Alpine.plugin(faqTogglePlugin);
+    });
+})();
+</script>

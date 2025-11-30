@@ -1,0 +1,32 @@
+<?xml version="1.0"?>
+<!--
+/**
+ * Copyright © Orangecat. All rights reserved.
+ * See COPYING.txt for license details.
+ */
+-->
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Config:etc/system.xsd">
+    <default>
+        <faqs>
+            <general>
+                <enabled_faqpage>1</enabled_faqpage>
+                <enabled_faqfeed>0</enabled_faqfeed>
+                <enabled_faqpdp>0</enabled_faqpdp>
+            </general>
+            <faqpage>
+                <name>Frequently Asked Questions</name>
+                <path>faqs</path>
+                <url_suffix>html</url_suffix>
+                <display_mode>multipage</display_mode>
+                <faqs_per_page>10</faqs_per_page>
+                <toplinks>0</toplinks>
+                <footer>0</footer>
+            </faqpage>
+            <feed>
+                <generate_feed>1</generate_feed>
+                <update_interval>0 2 * * *</update_interval>
+            </feed>
+        </faqs>
+    </default>
+</config>

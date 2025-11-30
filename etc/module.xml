@@ -1,0 +1,19 @@
+<?xml version="1.0"?>
+<!--
+/**
+ * Copyright © Orangecat. All rights reserved.
+ * See COPYING.txt for license details.
+ */
+-->
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="urn:magento:framework:Module/etc/module.xsd">
+    <module name="Orangecat_Faqs" setup_version="1.0.0">
+        <sequence>
+            <module name="Magento_ImportExport"/>
+            <module name="Magento_Ui"/>
+            <module name="Magento_Sales"/>
+            <module name="Orangecat_Core"/>
+            <module name="Orangecat_TranslateAi"/>
+        </sequence>
+    </module>
+</config>

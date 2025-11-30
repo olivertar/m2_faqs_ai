@@ -1,0 +1,354 @@
+<div class="orangecat-manual">
+    <div class="manual-header">
+        <h2>Orangecat FAQs - User Manual</h2>
+        <p class="intro-text">Complete guide to managing Frequently Asked Questions on your store.</p>
+    </div>
+    
+    <div class="manual-section">
+        <h3>1. Introduction</h3>
+        <p>The Orangecat FAQs module allows you to create a comprehensive FAQ section for your store, organized by categories. Beyond a standard FAQ page, this module offers powerful features to enhance user experience and SEO:</p>
+        <p><strong>- Categorized FAQs</strong>: Organize questions into topics for easy navigation.</p>
+        <p><strong>- Product Association</strong>: Link specific FAQs to products to display them directly on product pages, answering customer questions right where they make purchasing decisions.</p>
+        <p><strong>- SEO & Structured Data</strong>: FAQs displayed on product pages are included in the structured data with JSON-LD format, improving indexing and visibility for AI crawlers and search engines.</p>
+        <p><strong>- Orangecat Feeds Integration</strong>: If you have the Orangecat Feeds module installed, you can generate a product feed for each store that includes your FAQs in JSON format, optimized for AI robots.</p>
+    </div>
+
+    <div class="manual-section">
+        <h3>2. Theme Compatibility</h3>
+        <p>This module is <strong>compatible</strong> with the following Magento 2 themes:</p>
+            <p>- <strong>Luma</strong> - Magento default theme</p>
+            <p>- <strong>Breeze</strong> - Lightweight performance theme</p>
+            <p>- <strong>Hyvä</strong> - Modern Alpine.js + Tailwind CSS theme</p>
+         <p>Each theme has optimized templates and styling to ensure a seamless integration with your store's design. The module automatically detects the active theme and loads the appropriate templates.</p>
+    </div>
+
+    <div class="manual-section">
+        <h3>3. Managing FAQs</h3>
+        
+        <div class="step-list">
+            <div class="step-item">
+                <h4 class="step-label"><span class="step-number">1</span> Creating a FAQ</h4>
+                <div class="step-content">
+                    <p>Navigate to <strong>Orangecat > Manage FAQs > FAQs</strong> and click <strong>Add New FAQ</strong>.</p>
+                    <p>Enter the <strong>Question</strong> and <strong>Answer</strong>. You can use the WYSIWYG editor for rich text answers.</p>
+                </div>
+            </div>
+            
+            <div class="step-item">
+                <h4 class="step-label"><span class="step-number">2</span> Multi-language Support</h4>
+                <div class="step-content">
+                    <p>The system is multi-language. To translate a FAQ:</p>
+                    <ul>
+                        <li>Switch the <strong>Store View</strong> scope using the selector at the top left of the page.</li>
+                        <li>Uncheck the "Use Default Value" box for the fields you want to translate (Question, Answer).</li>
+                        <li>Enter the translation for that specific language.</li>
+                    </ul>
+                    <div class="tip-box">
+                        <strong>Tip:</strong> You can use "Translate with AI" to generate translations automatically.
+                    </div>
+                </div>
+            </div>
+
+            <div class="step-item">
+                <h4 class="step-label"><span class="step-number">3</span> Linking to Categories</h4>
+                <div class="step-content">
+                    <p>In the <strong>FAQ</strong> tab, find the <strong>Categories</strong> field and select one or more categories to assign the FAQ to.</p>
+                </div>
+            </div>
+
+            <div class="step-item">
+                <h4 class="step-label"><span class="step-number">4</span> Linking to Products</h4>
+                <div class="step-content">
+                    <p>To display a FAQ on specific product pages:</p>
+                    <ul>
+                        <li>Go to the <strong>Products</strong> tab in the FAQ edit page.</li>
+                        <li>Use the table to search and select the products you want to associate with this question.</li>
+                        <li>These FAQs will appear in a dedicated tab or section on the product page, boosting SEO with structured data.</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="manual-section">
+        <h3>4. Managing Categories</h3>
+        <p>Organize your FAQs into logical categories (e.g., Shipping, Returns, Products).</p>
+        
+        <div class="step-list">
+            <div class="step-item">
+                <h4 class="step-label"><span class="step-number">1</span> Creating a Category</h4>
+                <div class="step-content">
+                    <p>Navigate to <strong>Orangecat > FAQs > FAQs Categories</strong> and click <strong>Add New Category</strong>.</p>
+                </div>
+            </div>
+            
+            <div class="step-item">
+                <h4 class="step-label"><span class="step-number">2</span> Translating Categories</h4>
+                <div class="step-content">
+                    <p>Like FAQs, categories can be translated by switching the <strong>Store View</strong> scope and entering the translated Name.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="manual-section">
+        <h3>5. Importing FAQs</h3>
+        <p>The module allows you to bulk import FAQs via CSV files, making it easy to load large quantities of frequently asked questions.</p>
+        
+        <div class="step-list">
+            <div class="step-item">
+                <h4 class="step-label"><span class="step-number">1</span> Accessing the Importer</h4>
+                <div class="step-content">
+                    <p>Navigate to <strong>Orangecat > Manage FAQs > Import FAQs</strong> or directly to <strong>System > Import/Export > Import</strong>.</p>
+                    <p>In the <strong>Entity Type</strong> field, select <strong>FAQs Import</strong>.</p>
+                </div>
+            </div>
+            
+            <div class="step-item">
+                <h4 class="step-label"><span class="step-number">2</span> Preparing the CSV File</h4>
+                <div class="step-content">
+                    <p>The CSV file must contain the following columns:</p>
+                    
+                    <table class="config-table">
+                        <thead>
+                            <tr>
+                                <th>Column</th>
+                                <th>Description</th>
+                                <th>Required</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>faq_id</strong></td>
+                                <td>FAQ ID (leave empty to create new, specify to update existing)</td>
+                                <td>No</td>
+                            </tr>
+                            <tr>
+                                <td><strong>store_ids</strong></td>
+                                <td>Store view IDs separated by comma (0 = all stores)</td>
+                                <td>Yes</td>
+                            </tr>
+                            <tr>
+                                <td><strong>enabled</strong></td>
+                                <td>FAQ status (1 = enabled, 0 = disabled)</td>
+                                <td>Yes</td>
+                            </tr>
+                            <tr>
+                                <td><strong>pdp</strong></td>
+                                <td>Show on product pages (1 = yes, 0 = no)</td>
+                                <td>Yes</td>
+                            </tr>
+                            <tr>
+                                <td><strong>in_feed</strong></td>
+                                <td>Include in FAQ feed (1 = yes, 0 = no)</td>
+                                <td>Yes</td>
+                            </tr>
+                            <tr>
+                                <td><strong>question</strong></td>
+                                <td>Question text</td>
+                                <td>Yes</td>
+                            </tr>
+                            <tr>
+                                <td><strong>answer</strong></td>
+                                <td>Answer text (can contain HTML)</td>
+                                <td>Yes</td>
+                            </tr>
+                            <tr>
+                                <td><strong>skus</strong></td>
+                                <td>Associated product SKUs separated by comma. Order determines position (1,2,3...)</td>
+                                <td>No</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                    
+                    <div class="tip-box">
+                        <strong>CSV Example:</strong>
+                        <pre style="background: #f5f5f5; padding: 10px; border-radius: 4px; overflow-x: auto;">faq_id,store_ids,enabled,pdp,in_feed,question,answer,skus
+,0,1,1,1,"Can I use it to do X?","Yes. X and Y","SKU-001,SKU-002"
+,0,1,1,1,"Could it improve?","&lt;p&gt;There is always room for improvement&lt;/p&gt;&lt;p&gt;Try it!&lt;/p&gt;","SKU-003"</pre>
+                    </div>
+                </div>
+            </div>
+
+            <div class="step-item">
+                <h4 class="step-label"><span class="step-number">3</span> Import Behavior</h4>
+                <div class="step-content">
+                    <p><strong>SKU Behavior:</strong></p>
+                    <ul>
+                        <li>If the <strong>skus</strong> column is present in the CSV, existing product relationships are <strong>completely replaced</strong> with the new ones.</li>
+                        <li>The order of SKUs in the CSV determines their display position (1, 2, 3...).</li>
+                        <li>If the <strong>skus</strong> column is not present, existing relationships remain intact.</li>
+                    </ul>
+                    
+                    <p><strong>Store View Behavior:</strong></p>
+                    <ul>
+                        <li>You can specify multiple store_ids separated by comma (example: "1,2,3").</li>
+                        <li>Use "0" to apply to all store views.</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="step-item">
+                <h4 class="step-label"><span class="step-number">4</span> Performing the Import</h4>
+                <div class="step-content">
+                    <p>1. Select the <strong>Import Behavior</strong>:</p>
+                    <ul>
+                        <li><strong>Add/Update</strong>: Creates new FAQs or updates existing ones.</li>
+                        <li><strong>Replace</strong>: Deletes and replaces existing FAQs.</li>
+                        <li><strong>Delete</strong>: Deletes the specified FAQs.</li>
+                    </ul>
+                    <p>2. Upload your CSV file.</p>
+                    <p>3. Click <strong>Check Data</strong> to validate the file.</p>
+                    <p>4. If validation is successful, click <strong>Import</strong>.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="manual-section">
+        <h3>6. Export FAQs</h3>
+        <p>The module allows you to export your FAQs to a CSV file, which is useful for backups or for bulk editing questions in a spreadsheet.</p>
+        
+        <div class="step-list">
+            <div class="step-item">
+                <h4 class="step-label"><span class="step-number">1</span> Access the Exporter</h4>
+                <div class="step-content">
+                    <p>Navigate to <strong>Orangecat > Manage FAQs > Export FAQs</strong> or directly to <strong>System > Import/Export > Export</strong>.</p>
+                    <p>In the <strong>Entity Type</strong> field, select <strong>FAQs</strong>.</p>
+                </div>
+            </div>
+            
+            <div class="step-item">
+                <h4 class="step-label"><span class="step-number">2</span> Configure Export</h4>
+                <div class="step-content">
+                    <p>The system will show a list of attributes available for export. By default, all attributes are selected.</p>
+                    <p>You can filter the rows to export using the filter grid that appears at the bottom of the page.</p>
+                </div>
+            </div>
+
+            <div class="step-item">
+                <h4 class="step-label"><span class="step-number">3</span> Exported File Format</h4>
+                <div class="step-content">
+                    <p>The generated file will have the following format, compatible with the importer:</p>
+                    
+                    <table class="config-table">
+                        <thead>
+                            <tr>
+                                <th>Column</th>
+                                <th>Description</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>faq_id</strong></td>
+                                <td>Unique FAQ ID.</td>
+                            </tr>
+                            <tr>
+                                <td><strong>store_id</strong></td>
+                                <td>Specific store view ID (one row per store).</td>
+                            </tr>
+                            <tr>
+                                <td><strong>enabled</strong></td>
+                                <td>1 = enabled, 0 = disabled.</td>
+                            </tr>
+                            <tr>
+                                <td><strong>pdp</strong></td>
+                                <td>1 = show on product, 0 = do not show.</td>
+                            </tr>
+                            <tr>
+                                <td><strong>in_feed</strong></td>
+                                <td>1 = include in feed, 0 = do not include.</td>
+                            </tr>
+                            <tr>
+                                <td><strong>question</strong></td>
+                                <td>Question text.</td>
+                            </tr>
+                            <tr>
+                                <td><strong>answer</strong></td>
+                                <td>Answer text.</td>
+                            </tr>
+                            <tr>
+                                <td><strong>skus</strong></td>
+                                <td>Comma-separated list of associated SKUs.</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <div class="step-item">
+                <h4 class="step-label"><span class="step-number">4</span> Run Export</h4>
+                <div class="step-content">
+                    <p>Click the <strong>Continue</strong> button at the bottom of the page. The CSV file will be generated and downloaded automatically.</p>
+                    <div class="tip-box">
+                        <strong>Note:</strong> If the export is queued (message "Message is added to queue"), you must wait for the cron to run or manually execute the consumer: <code>bin/magento queue:consumers:start exportProcessor</code>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="manual-section">
+        <h3>7. Configuration Options</h3>
+        <p>Configure the module behavior in <strong>Stores > Configuration > Orangecat > FAQs</strong>.</p>
+
+        <table class="config-table">
+            <thead>
+                <tr>
+                    <th>Option</th>
+                    <th>Description</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><strong>Enable FAQ Page</strong></td>
+                    <td>Enables the main FAQ index page on the frontend (e.g., yoursite.com/faqs).</td>
+                </tr>
+                <tr>
+                    <td><strong>Enable FAQ Feed</strong></td>
+                    <td>Enables the JSON-LD feed generation for AI crawlers (requires Orangecat Feeds module).</td>
+                </tr>
+                <tr>
+                    <td><strong>Enable FAQ PDP</strong></td>
+                    <td>Enables the display of associated FAQs on Product Detail Pages (PDP).</td>
+                </tr>
+                <tr>
+                    <td><strong>Section FAQs Title</strong></td>
+                    <td>Title of the main FAQ section (e.g., "Frequently Asked Questions").</td>
+                </tr>
+                <tr>
+                    <td><strong>Path</strong></td>
+                    <td>URL key for the main FAQ page (e.g., "faqs").</td>
+                </tr>
+                <tr>
+                    <td><strong>URL Suffix</strong></td>
+                    <td>Define the suffix for FAQ pages (e.g., .html) for better SEO control.</td>
+                </tr>
+                <tr>
+                    <td><strong>Display Mode</strong></td>
+                    <td><strong>Single Page</strong>: Displays all categories and questions on one page (best for fewer FAQs).<br><strong>Multi Page</strong>: Displays categories on the main page, and questions on separate category pages (best for large knowledge bases).</td>
+                </tr>
+                <tr>
+                    <td><strong>FAQs Per Page</strong></td>
+                    <td>Limits the number of questions shown per page in Multi Page mode to improve loading speed.</td>
+                </tr>
+                <tr>
+                    <td><strong>Intro CMS Block</strong></td>
+                    <td>Select a CMS Block to display rich content (text, images, banners) at the top of the main FAQ page.</td>
+                </tr>
+                <tr>
+                    <td><strong>Link Label</strong></td>
+                    <td>Label for the FAQ link in the header and footer.</td>
+                </tr>
+                <tr>
+                    <td><strong>Show FAQ Link in Top Menu</strong></td>
+                    <td>Adds a link to the FAQ page in the main navigation menu.</td>
+                </tr>
+                <tr>
+                    <td><strong>Show FAQ Link in Footer Links</strong></td>
+                    <td>Adds a link to the FAQ page in the footer links.</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</div>

@@ -1,0 +1,354 @@
+<div class="orangecat-manual">
+    <div class="manual-header">
+        <h2>Orangecat FAQs - Manual d'Usuari</h2>
+        <p class="intro-text">Guia completa per gestionar les Preguntes Freqüents a la vostra botiga.</p>
+    </div>
+    
+    <div class="manual-section">
+        <h3>1. Introducció</h3>
+        <p>El mòdul Orangecat FAQs us permet crear una secció completa de preguntes freqüents per a la vostra botiga, organitzada per categories. Més enllà d'una pàgina de preguntes freqüents estàndard, aquest mòdul ofereix potents funcions per millorar l'experiència de l'usuari i el SEO:</p>
+        <p><strong>- FAQs Categoritzades</strong>: Organitzeu les preguntes en temes per a una fàcil navegació.</p>
+        <p><strong>- Associació de Productes</strong>: Vinculeu preguntes freqüents específiques a productes per mostrar-les directament a les pàgines de productes, responent a les preguntes dels clients just on prenen les decisions de compra.</p>
+        <p><strong>- SEO i Dades Estructurades</strong>: Les preguntes freqüents que es mostren a les pàgines de productes s'inclouen a les dades estructurades amb format JSON-LD, millorant la indexació i la visibilitat per als rastrejadors d'IA i els motors de cerca.</p>
+        <p><strong>- Integració amb Orangecat Feeds</strong>: Si teniu instal·lat el mòdul Orangecat Feeds, podeu generar un feed de productes per a cada botiga que inclogui les vostres preguntes freqüents en format JSON, optimitzat per a robots d'IA.</p>
+    </div>
+
+    <div class="manual-section">
+        <h3>2. Compatibilitat amb Temes</h3>
+        <p>Aquest mòdul és <strong>compatible</strong> amb els següents temes de Magento 2:</p>
+            <p>- <strong>Luma</strong> - Tema predeterminat de Magento</p>
+            <p>- <strong>Breeze</strong> - Tema lleuger d'alt rendiment</p>
+            <p>- <strong>Hyvä</strong> - Tema modern amb Alpine.js + Tailwind CSS</p>
+        <p>Cada tema té plantilles i estils optimitzats per garantir una integració perfecta amb el disseny de la vostra botiga. El mòdul detecta automàticament el tema actiu i carrega les plantilles apropiades.</p>
+    </div>
+
+    <div class="manual-section">
+        <h3>3. Gestionar FAQs</h3>
+        
+        <div class="step-list">
+            <div class="step-item">
+                <h4 class="step-label"><span class="step-number">1</span> Crear una FAQ</h4>
+                <div class="step-content">
+                    <p>Navegueu a <strong>Orangecat > Gestionar FAQs > FAQs</strong> i feu clic a <strong>Afegir Nova FAQ</strong>.</p>
+                    <p>Introduïu la <strong>Pregunta</strong> i la <strong>Resposta</strong>. Podeu utilitzar l'editor WYSIWYG per a respostes amb text enriquit.</p>
+                </div>
+            </div>
+            
+            <div class="step-item">
+                <h4 class="step-label"><span class="step-number">2</span> Suport Multi-idioma</h4>
+                <div class="step-content">
+                    <p>El sistema és multi-idioma. Per traduir una FAQ:</p>
+                    <ul>
+                        <li>Canvieu l'àmbit de <strong>Vista de Botiga</strong> utilitzant el selector a la part superior esquerra de la pàgina.</li>
+                        <li>Desmarqueu la casella "Utilitzar valor predeterminat" per als camps que voleu traduir (Pregunta, Resposta).</li>
+                        <li>Introduïu la traducció per a aquest idioma específic.</li>
+                    </ul>
+                    <div class="tip-box">
+                        <strong>Consell:</strong> Podeu utilitzar "Traduir amb IA" per generar traduccions automàticament.
+                    </div>
+                </div>
+            </div>
+
+            <div class="step-item">
+                <h4 class="step-label"><span class="step-number">3</span> Vincular a Categories</h4>
+                <div class="step-content">
+                    <p>A la pestanya <strong>FAQ</strong>, cerqueu el camp <strong>Categories</strong> i seleccioneu una o més categories per assignar la FAQ.</p>
+                </div>
+            </div>
+
+            <div class="step-item">
+                <h4 class="step-label"><span class="step-number">4</span> Vincular a Productes</h4>
+                <div class="step-content">
+                    <p>Per mostrar una FAQ a pàgines de productes específiques:</p>
+                    <ul>
+                        <li>Aneu a la pestanya <strong>Productes</strong> a la pàgina d'edició de la FAQ.</li>
+                        <li>Utilitzeu la taula per cercar i seleccionar els productes que voleu associar amb aquesta pregunta.</li>
+                        <li>Aquestes preguntes freqüents apareixeran en una pestanya o secció dedicada a la pàgina del producte, impulsant el SEO amb dades estructurades.</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="manual-section">
+        <h3>4. Gestionar Categories</h3>
+        <p>Organitzeu les vostres preguntes freqüents en categories lògiques (per exemple, Enviaments, Devolucions, Productes).</p>
+        
+        <div class="step-list">
+            <div class="step-item">
+                <h4 class="step-label"><span class="step-number">1</span> Crear una Categoria</h4>
+                <div class="step-content">
+                    <p>Navegueu a <strong>Orangecat > FAQs > Categories de FAQs</strong> i feu clic a <strong>Afegir Nova Categoria</strong>.</p>
+                </div>
+            </div>
+            
+            <div class="step-item">
+                <h4 class="step-label"><span class="step-number">2</span> Traduir Categories</h4>
+                <div class="step-content">
+                    <p>Igual que les preguntes freqüents, les categories es poden traduir canviant l'àmbit de <strong>Vista de Botiga</strong> i introduint el Nom traduït.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="manual-section">
+        <h3>5. Importar FAQs</h3>
+        <p>El mòdul permet importar FAQs de forma massiva mitjançant arxius CSV, facilitant la càrrega de grans quantitats de preguntes freqüents.</p>
+        
+        <div class="step-list">
+            <div class="step-item">
+                <h4 class="step-label"><span class="step-number">1</span> Accedir a l'Importador</h4>
+                <div class="step-content">
+                    <p>Navegueu a <strong>Orangecat > Gestionar FAQs > Importar FAQs</strong> o directament a <strong>Sistema > Importar/Exportar > Importar</strong>.</p>
+                    <p>Al camp <strong>Tipus d'Entitat</strong>, seleccioneu <strong>FAQs Import</strong>.</p>
+                </div>
+            </div>
+            
+            <div class="step-item">
+                <h4 class="step-label"><span class="step-number">2</span> Preparar l'Arxiu CSV</h4>
+                <div class="step-content">
+                    <p>L'arxiu CSV ha de contenir les següents columnes:</p>
+                    
+                    <table class="config-table">
+                        <thead>
+                            <tr>
+                                <th>Columna</th>
+                                <th>Descripció</th>
+                                <th>Obligatori</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>faq_id</strong></td>
+                                <td>ID de la FAQ (deixar buit per crear nova, especificar per actualitzar existent)</td>
+                                <td>No</td>
+                            </tr>
+                            <tr>
+                                <td><strong>store_ids</strong></td>
+                                <td>IDs de les vistes de botiga separats per coma (0 = totes les botigues)</td>
+                                <td>Sí</td>
+                            </tr>
+                            <tr>
+                                <td><strong>enabled</strong></td>
+                                <td>Estat de la FAQ (1 = habilitada, 0 = deshabilitada)</td>
+                                <td>Sí</td>
+                            </tr>
+                            <tr>
+                                <td><strong>pdp</strong></td>
+                                <td>Mostrar a pàgines de producte (1 = sí, 0 = no)</td>
+                                <td>Sí</td>
+                            </tr>
+                            <tr>
+                                <td><strong>in_feed</strong></td>
+                                <td>Incloure al feed de FAQs (1 = sí, 0 = no)</td>
+                                <td>Sí</td>
+                            </tr>
+                            <tr>
+                                <td><strong>question</strong></td>
+                                <td>Text de la pregunta</td>
+                                <td>Sí</td>
+                            </tr>
+                            <tr>
+                                <td><strong>answer</strong></td>
+                                <td>Text de la resposta (pot contenir HTML)</td>
+                                <td>Sí</td>
+                            </tr>
+                            <tr>
+                                <td><strong>skus</strong></td>
+                                <td>SKUs de productes associats separats per coma. L'ordre determina la posició (1,2,3...)</td>
+                                <td>No</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                    
+                    <div class="tip-box">
+                        <strong>Exemple de CSV:</strong>
+                        <pre style="background: #f5f5f5; padding: 10px; border-radius: 4px; overflow-x: auto;">faq_id,store_ids,enabled,pdp,in_feed,question,answer,skus
+,0,1,1,1,"Puc utilitzar-lo per fer X?","Sí. X i Y","SKU-001,SKU-002"
+,0,1,1,1,"Podria millorar?","&lt;p&gt;Sempre hi ha marge de millora&lt;/p&gt;&lt;p&gt;Prova-ho!&lt;/p&gt;","SKU-003"</pre>
+                    </div>
+                </div>
+            </div>
+
+            <div class="step-item">
+                <h4 class="step-label"><span class="step-number">3</span> Comportament d'Importació</h4>
+                <div class="step-content">
+                    <p><strong>Comportament de SKUs:</strong></p>
+                    <ul>
+                        <li>Si la columna <strong>skus</strong> està present al CSV, les relacions de productes existents es <strong>reemplacen completament</strong> amb les noves.</li>
+                        <li>L'ordre dels SKUs al CSV determina la seva posició de visualització (1, 2, 3...).</li>
+                        <li>Si la columna <strong>skus</strong> no està present, les relacions existents es mantenen intactes.</li>
+                    </ul>
+                    
+                    <p><strong>Comportament de Vistes de Botiga:</strong></p>
+                    <ul>
+                        <li>Podeu especificar múltiples store_ids separats per coma (exemple: "1,2,3").</li>
+                        <li>Utilitzeu "0" per aplicar a totes les vistes de botiga.</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="step-item">
+                <h4 class="step-label"><span class="step-number">4</span> Realitzar la Importació</h4>
+                <div class="step-content">
+                    <p>1. Seleccioneu el <strong>Comportament d'Importació</strong>:</p>
+                    <ul>
+                        <li><strong>Afegir/Actualitzar</strong>: Crea noves FAQs o actualitza les existents.</li>
+                        <li><strong>Reemplaçar</strong>: Elimina i reemplaça FAQs existents.</li>
+                        <li><strong>Eliminar</strong>: Elimina les FAQs especificades.</li>
+                    </ul>
+                    <p>2. Carregueu el vostre arxiu CSV.</p>
+                    <p>3. Feu clic a <strong>Verificar Dades</strong> per validar l'arxiu.</p>
+                    <p>4. Si la validació és exitosa, feu clic a <strong>Importar</strong>.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="manual-section">
+        <h3>6. Exportar FAQs</h3>
+        <p>El mòdul permet exportar les seves FAQs a un fitxer CSV, la qual cosa és útil per a realitzar còpies de seguretat o per a editar massivament les preguntes en un full de càlcul.</p>
+        
+        <div class="step-list">
+            <div class="step-item">
+                <h4 class="step-label"><span class="step-number">1</span> Accedir a l'Exportador</h4>
+                <div class="step-content">
+                    <p>Navegueu a <strong>Orangecat > Gestionar FAQs > Exportar FAQs</strong> o directament a <strong>Sistema > Importar/Exportar > Exportar</strong>.</p>
+                    <p>Al camp <strong>Tipus d'Entitat</strong>, seleccioneu <strong>FAQs</strong>.</p>
+                </div>
+            </div>
+            
+            <div class="step-item">
+                <h4 class="step-label"><span class="step-number">2</span> Configurar l'Exportació</h4>
+                <div class="step-content">
+                    <p>El sistema mostrarà una llista d'atributs disponibles per a exportar. Per defecte, tots els atributs estan seleccionats.</p>
+                    <p>Podeu filtrar les files a exportar utilitzant la graella de filtres que apareix a la part inferior de la pàgina.</p>
+                </div>
+            </div>
+
+            <div class="step-item">
+                <h4 class="step-label"><span class="step-number">3</span> Format del Fitxer Exportat</h4>
+                <div class="step-content">
+                    <p>El fitxer generat tindrà el següent format, compatible amb l'importador:</p>
+                    
+                    <table class="config-table">
+                        <thead>
+                            <tr>
+                                <th>Columna</th>
+                                <th>Descripció</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>faq_id</strong></td>
+                                <td>ID únic de la FAQ.</td>
+                            </tr>
+                            <tr>
+                                <td><strong>store_id</strong></td>
+                                <td>ID de la vista de botiga específica (una fila per botiga).</td>
+                            </tr>
+                            <tr>
+                                <td><strong>enabled</strong></td>
+                                <td>1 = habilitada, 0 = deshabilitada.</td>
+                            </tr>
+                            <tr>
+                                <td><strong>pdp</strong></td>
+                                <td>1 = mostrar en producte, 0 = no mostrar.</td>
+                            </tr>
+                            <tr>
+                                <td><strong>in_feed</strong></td>
+                                <td>1 = incloure en feed, 0 = no incloure.</td>
+                            </tr>
+                            <tr>
+                                <td><strong>question</strong></td>
+                                <td>Text de la pregunta.</td>
+                            </tr>
+                            <tr>
+                                <td><strong>answer</strong></td>
+                                <td>Text de la resposta.</td>
+                            </tr>
+                            <tr>
+                                <td><strong>skus</strong></td>
+                                <td>Llista d'SKUs associats separats per coma.</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <div class="step-item">
+                <h4 class="step-label"><span class="step-number">4</span> Executar Exportació</h4>
+                <div class="step-content">
+                    <p>Feu clic al botó <strong>Continuar</strong> al final de la pàgina. El fitxer CSV es generarà i descarregarà automàticament.</p>
+                    <div class="tip-box">
+                        <strong>Nota:</strong> Si l'exportació es posa en cua (missatge "Message is added to queue"), haurà d'esperar que s'executi el cron o executar manualment el consumidor: <code>bin/magento queue:consumers:start exportProcessor</code>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="manual-section">
+        <h3>7. Opcions de Configuració</h3>
+        <p>Configureu el comportament del mòdul a <strong>Botigues > Configuració > Orangecat > FAQs</strong>.</p>
+
+        <table class="config-table">
+            <thead>
+                <tr>
+                    <th>Opció</th>
+                    <th>Descripció</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><strong>Habilitar Pàgina de FAQ</strong></td>
+                    <td>Habilita la pàgina principal d'índex de FAQ al frontend (per exemple, elvostrelloc.com/faqs).</td>
+                </tr>
+                <tr>
+                    <td><strong>Habilitar Feed de FAQ</strong></td>
+                    <td>Habilita la generació de feed JSON-LD per a rastrejadors d'IA (requereix el mòdul Orangecat Feeds).</td>
+                </tr>
+                <tr>
+                    <td><strong>Habilitar FAQ a PDP</strong></td>
+                    <td>Habilita la visualització de preguntes freqüents associades a les Pàgines de Detall del Producte (PDP).</td>
+                </tr>
+                <tr>
+                    <td><strong>Títol Secció FAQs</strong></td>
+                    <td>Títol de la secció principal de FAQ (per exemple, "Preguntes Freqüents").</td>
+                </tr>
+                <tr>
+                    <td><strong>Ruta</strong></td>
+                    <td>Clau URL per a la pàgina principal de FAQ (per exemple, "faqs").</td>
+                </tr>
+                <tr>
+                    <td><strong>Sufix d'URL</strong></td>
+                    <td>Definiu el sufix per a les pàgines de FAQ (per exemple, .html) per a un millor control de SEO.</td>
+                </tr>
+                <tr>
+                    <td><strong>Mode de Visualització</strong></td>
+                    <td><strong>Pàgina Única</strong>: Mostra totes les categories i preguntes en una pàgina (millor per a poques FAQs).<br><strong>Multi Pàgina</strong>: Mostra categories a la pàgina principal i preguntes en pàgines de categories separades (millor per a grans bases de coneixement).</td>
+                </tr>
+                <tr>
+                    <td><strong>FAQs Per Pàgina</strong></td>
+                    <td>Limita el nombre de preguntes mostrades per pàgina en el mode Multi Pàgina per millorar la velocitat de càrrega.</td>
+                </tr>
+                <tr>
+                    <td><strong>Bloc CMS d'Introducció</strong></td>
+                    <td>Seleccioneu un Bloc CMS per mostrar contingut enriquit (text, imatges, bàners) a la part superior de la pàgina principal de FAQ.</td>
+                </tr>
+                <tr>
+                    <td><strong>Etiqueta de l'Enllaç</strong></td>
+                    <td>Etiqueta per a l'enllaç de FAQ a la capçalera i peu de pàgina.</td>
+                </tr>
+                <tr>
+                    <td><strong>Mostrar Enllaç FAQ al Menú Superior</strong></td>
+                    <td>Afegeix un enllaç a la pàgina de FAQ al menú de navegació principal.</td>
+                </tr>
+                <tr>
+                    <td><strong>Mostrar Enllaç FAQ als Enllaços del Peu</strong></td>
+                    <td>Afegeix un enllaç a la pàgina de FAQ als enllaços del peu de pàgina.</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</div>

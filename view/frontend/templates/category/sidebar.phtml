@@ -1,0 +1,17 @@
+<?php
+/**
+ * @var \Orangecat\Faqs\Block\Category\View $block
+ */
+$categoryTree = $block->getCategoryTree();
+?>
+
+<div class="faqs-sidebar">
+    
+    <?php if (!empty($categoryTree)): ?>
+        <nav class="category-tree" aria-label="FAQ Categories">
+            <?= /* @noEscape */ $block->renderSidebarTree($categoryTree) ?>
+        </nav>
+    <?php else: ?>
+        <p><?= $escaper->escapeHtml(__('No categories available.')) ?></p>
+    <?php endif; ?>
+</div>

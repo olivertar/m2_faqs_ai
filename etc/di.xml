@@ -1,0 +1,43 @@
+<?xml version="1.0"?>
+<!--
+/**
+ * Copyright © Orangecat. All rights reserved.
+ * See COPYING.txt for license details.
+ */
+-->
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="urn:magento:framework:ObjectManager/etc/config.xsd">
+    <!-- API Interface Preferences -->
+    <preference for="Orangecat\Faqs\Api\Data\FaqInterface"
+                type="Orangecat\Faqs\Model\Faq"/>
+    <preference for="Orangecat\Faqs\Api\Data\CategoryInterface"
+                type="Orangecat\Faqs\Model\Category"/>
+    <preference for="Orangecat\Faqs\Api\FaqRepositoryInterface"
+                type="Orangecat\Faqs\Model\Api\FaqRepository"/>
+    <preference for="Orangecat\Faqs\Api\Data\SearchResult\FaqSearchResultInterface"
+                type="Orangecat\Faqs\Model\ResourceModel\Faq\Collection"/>
+    <preference for="Orangecat\Faqs\Api\Data\SearchResult\CategorySearchResultInterface"
+                type="Orangecat\Faqs\Model\ResourceModel\Category\Collection"/>
+
+    <type name="Magento\ImportExport\Model\Import\SampleFileProvider">
+        <arguments>
+            <argument name="samples" xsi:type="array">
+                <item name="faqs" xsi:type="string">Orangecat_Faqs</item>
+            </argument>
+        </arguments>
+    </type>
+
+    <!-- Register Custom Router -->
+    <type name="Magento\Framework\App\RouterList">
+        <arguments>
+            <argument name="routerList" xsi:type="array">
+                <item name="faqs" xsi:type="array">
+                    <item name="class" xsi:type="string">Orangecat\Faqs\Controller\Router</item>
+                    <item name="disable" xsi:type="boolean">false</item>
+                    <item name="sortOrder" xsi:type="string">60</item>
+                </item>
+            </argument>
+        </arguments>
+    </type>
+
+</config>

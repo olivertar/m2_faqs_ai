@@ -1,0 +1,14 @@
+<?php
+/**
+ * @var \Orangecat\Faqs\Block\Product\Faq $block
+ */
+$structuredData = $block->getStructuredData();
+
+// Only output if there's structured data
+if (!$structuredData) {
+    return;
+}
+?>
+<script type="application/ld+json">
+    <?= /* @noEscape */ $structuredData ?>
+</script>

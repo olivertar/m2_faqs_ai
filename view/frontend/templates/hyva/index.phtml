@@ -1,0 +1,57 @@
+<?php
+/**
+ * @var \Orangecat\Faqs\Block\Index $block
+ */
+$displayMode = $block->getDisplayMode();
+$categoryTree = $block->getCategoryTree();
+$isSinglePage = $block->isSinglePageMode();
+?>
+
+<div class="faqs-index" <?php if ($isSinglePage): ?>x-data="faqAccordion()"<?php endif; ?>>
+    <div class="mb-6">
+        <h1 class="text-3xl font-semibold text-gray-900">
+            <?= $escaper->escapeHtml($block->getConfig()->getFaqsTitle()) ?>
+        </h1>
+    </div>
+
+    <?php if ($isSinglePage): ?>
+        <?php // Single Page Mode ?>
+        <?php $faqsByCategory = $block->getAllFaqsByCategory(); ?>
+        
+        <div class="faqs-single-page">
+            <?php if (!empty($categoryTree)): ?>
+                <div class="faqs-categories-accordion">
+                    <?= /* @noEscape */ $block->renderCategoryTreeHyva($categoryTree, $faqsByCategory) ?>
+                </div>
+            <?php else: ?>
+                <p class="text-gray-600"><?= $escaper->escapeHtml(__('No FAQ categories found.')) ?></p>
+            <?php endif; ?>
+        </div>
+
+        <?php // Structured Data for Single Page ?>
+        <?php if ($structuredData = $block->getStructuredData()): ?>
+            <script type="application/ld+json">
+                <?= /* @noEscape */ $structuredData ?>
+            </script>
+        <?php endif; ?>
+
+    <?php else: ?>
+        <?php // Multi Page Mode ?>
+        <div class="faqs-multi-page">
+            <?php $introCmsBlockId = $block->getIntroCmsBlockId(); ?>
+            <?php if ($introCmsBlockId): ?>
+                <?= $block->getLayout()->createBlock(\Magento\Cms\Block\Block::class)
+                    ->setBlockId($introCmsBlockId)
+                    ->toHtml() ?>
+            <?php endif; ?>
+            
+            <?php if (!empty($categoryTree)): ?>
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 mt-5 w-full">
+                    <?= /* @noEscape */ $block->renderCategoryTreeMultiPageHyva($categoryTree) ?>
+                </div>
+            <?php else: ?>
+                <p class="text-gray-600"><?= $escaper->escapeHtml(__('No FAQ categories found.')) ?></p>
+            <?php endif; ?>
+        </div>
+    <?php endif; ?>
+</div>

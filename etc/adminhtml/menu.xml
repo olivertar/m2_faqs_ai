@@ -1,0 +1,122 @@
+<?xml version="1.0"?>
+<!--
+/**
+ * Copyright © Orangecat. All rights reserved.
+ * See COPYING.txt for license details.
+ */
+-->
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Backend:etc/menu.xsd">
+    <menu>
+        <add id="Orangecat_Faqs::faqs"
+             title="Manage FAQs"
+             module="Orangecat_Faqs"
+             sortOrder="110"
+             resource="Orangecat_Faqs::faqs"
+             parent="Magento_Backend::content"/>
+
+        <add id="Orangecat_Faqs::faq"
+             title="FAQs"
+             module="Orangecat_Faqs"
+             sortOrder="10"
+             action="faqs/faq"
+             resource="Orangecat_Faqs::faq"
+             parent="Orangecat_Faqs::faqs"/>
+
+        <add id="Orangecat_Faqs::category"
+             title="FAQs Categories"
+             module="Orangecat_Faqs"
+             sortOrder="20"
+             action="faqs/category"
+             resource="Orangecat_Faqs::category"
+             parent="Orangecat_Faqs::faqs"/>
+
+        <add id="Orangecat_Faqs::import"
+             title="Import FAQs"
+             module="Orangecat_Faqs"
+             sortOrder="30"
+             action="admin/import/index"
+             resource="Magento_ImportExport::import"
+             parent="Orangecat_Faqs::faqs"/>
+
+        <add id="Orangecat_Faqs::export"
+             title="Export FAQs"
+             module="Orangecat_Faqs"
+             sortOrder="40"
+             action="admin/export/index"
+             resource="Magento_ImportExport::export"
+             parent="Orangecat_Faqs::faqs"/>
+
+        <add id="Orangecat_Faqs::config_module"
+             title="Configuration"
+             module="Orangecat_Faqs"
+             sortOrder="1000"
+             action="adminhtml/system_config/edit/section/faqs"
+             resource="Orangecat_Faqs::config"
+             parent="Orangecat_Faqs::faqs"/>
+
+        <add id="Orangecat_Faqs::manual"
+             title="User Manual"
+             module="Orangecat_Faqs"
+             sortOrder="1001"
+             action="faqs/manual/index"
+             resource="Orangecat_Faqs::manual"
+             parent="Orangecat_Faqs::faqs"/>
+             
+             
+
+        <add id="Orangecat_Faqs::faq_root"
+             title="Manage FAQs"
+             module="Orangecat_Faqs"
+             sortOrder="99"
+             resource="Orangecat_Faqs::faq_root"
+             parent="Orangecat_Core::menu"/>
+        <add id="Orangecat_Faqs::faq_core"
+             title="FAQs"
+             module="Orangecat_Faqs"
+             sortOrder="10"
+             action="faqs/faq"
+             resource="Orangecat_Faqs::faq"
+             parent="Orangecat_Faqs::faq_root"/>
+
+        <add id="Orangecat_Faqs::category_core"
+             title="FAQs Categories"
+             module="Orangecat_Faqs"
+             sortOrder="20"
+             action="faqs/category"
+             resource="Orangecat_Faqs::category"
+             parent="Orangecat_Faqs::faq_root"/>
+
+        <add id="Orangecat_Faqs::import_core"
+             title="Import FAQs"
+             module="Orangecat_Faqs"
+             sortOrder="30"
+             action="admin/import/index"
+             resource="Magento_ImportExport::import"
+             parent="Orangecat_Faqs::faq_root"/>
+
+        <add id="Orangecat_Faqs::export_core"
+             title="Export FAQs"
+             module="Orangecat_Faqs"
+             sortOrder="40"
+             action="admin/export/index"
+             resource="Magento_ImportExport::export"
+             parent="Orangecat_Faqs::faq_root"/>
+
+        <add id="Orangecat_Faqs::config_core"
+             title="Configuration"
+             module="Orangecat_Faqs"
+             sortOrder="1000"
+             action="adminhtml/system_config/edit/section/faqs"
+             resource="Orangecat_Faqs::config"
+             parent="Orangecat_Faqs::faq_root"/>
+
+        <add id="Orangecat_Faqs::manual_core"
+             title="User Manual"
+             module="Orangecat_Faqs"
+             sortOrder="1001"
+             action="faqs/manual/index"
+             resource="Orangecat_Faqs::manual"
+             parent="Orangecat_Faqs::faq_root"/>
+    </menu>
+</config>

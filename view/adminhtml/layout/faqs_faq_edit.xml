@@ -1,0 +1,50 @@
+<?xml version="1.0"?>
+<!--
+/**
+ * Copyright © Orangecat. All rights reserved.
+ * See COPYING.txt for license details.
+ */
+-->
+<page xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+      layout="admin-2columns-left"
+      xsi:noNamespaceSchemaLocation="urn:magento:framework:View/Layout/etc/page_configuration.xsd">
+    <update handle="editor"/>
+    <body>
+        <referenceBlock name="head.additional">
+            <block class="Magento\Backend\Block\Template" name="faq_translate_ai_js" template="Orangecat_Faqs::faq/translate-ai-init.phtml"/>
+        </referenceBlock>
+    </body>
+    <body>
+        <referenceContainer name="page.main.actions">
+            <block class="Magento\Backend\Block\Store\Switcher" name="store_switcher">
+                <action method="setStoreVarName">
+                    <argument name="store_var_name" xsi:type="string">store</argument>
+                </action>
+                <action method="setUseConfirm">
+                    <argument name="params" xsi:type="string">1</argument>
+                </action>
+            </block>
+        </referenceContainer>
+        <referenceContainer name="content">
+            <block class="Orangecat\Faqs\Block\Adminhtml\Faq\Edit"
+                   name="faqs_faq_edit"/>
+        </referenceContainer>
+        <referenceContainer name="left">
+            <block class="Orangecat\Faqs\Block\Adminhtml\Faq\Edit\Tabs"
+                   name="faqs_faq_tabs">
+                <block class="Orangecat\Faqs\Block\Adminhtml\Faq\Edit\Tab\Faq"
+                       name="faqs_faq_edit_tab_faq"/>
+                <block class="Orangecat\Faqs\Block\Adminhtml\Faq\Edit\Tab\Product"
+                       name="faqs_faq_edit_tab_product"/>
+                <action method="addTab">
+                    <argument name="name" xsi:type="string">faq</argument>
+                    <argument name="block" xsi:type="string">faqs_faq_edit_tab_faq</argument>
+                </action>
+                <action method="addTab">
+                    <argument name="name" xsi:type="string">product</argument>
+                    <argument name="block" xsi:type="string">faqs_faq_edit_tab_product</argument>
+                </action>
+            </block>
+        </referenceContainer>
+    </body>
+</page>

@@ -1,0 +1,63 @@
+<?php
+/**
+ * @var \Orangecat\Faqs\Block\Index $block
+ */
+$displayMode = $block->getDisplayMode();
+$categoryTree = $block->getCategoryTree();
+$isSinglePage = $block->isSinglePageMode();
+?>
+
+<div class="faqs-index">
+    <div class="page-title-wrapper">
+        <h1 class="page-title"><?= $escaper->escapeHtml($block->getConfig()->getFaqsTitle()) ?></h1>
+    </div>
+
+    <?php if ($isSinglePage): ?>
+        <?php // Single Page Mode ?>
+        <?php $faqsByCategory = $block->getAllFaqsByCategory(); ?>
+        
+        <div class="faqs-single-page">
+            <?php if (!empty($categoryTree)): ?>
+                <div class="faqs-categories-accordion">
+                    <?= /* @noEscape */ $block->renderCategoryTree($categoryTree, $faqsByCategory) ?>
+                </div>
+            <?php else: ?>
+                <p><?= $escaper->escapeHtml(__('No FAQ categories found.')) ?></p>
+            <?php endif; ?>
+        </div>
+
+        <?php // Structured Data for Single Page ?>
+        <?php if ($structuredData = $block->getStructuredData()): ?>
+            <script type="application/ld+json">
+                <?= /* @noEscape */ $structuredData ?>
+            </script>
+        <?php endif; ?>
+
+    <?php else: ?>
+        <?php // Multi Page Mode ?>
+        <div class="faqs-multi-page">
+            <?php $introCmsBlockId = $block->getIntroCmsBlockId(); ?>
+            <?php if ($introCmsBlockId): ?>
+                <?= $block->getLayout()->createBlock(\Magento\Cms\Block\Block::class)
+                    ->setBlockId($introCmsBlockId)
+                    ->toHtml() ?>
+            <?php endif; ?>
+            
+            <?php if (!empty($categoryTree)): ?>
+                <div class="faqs-categories-grid">
+                    <?= /* @noEscape */ $block->renderCategoryTreeMultiPage($categoryTree) ?>
+                </div>
+            <?php else: ?>
+                <p><?= $escaper->escapeHtml(__('No FAQ categories found.')) ?></p>
+            <?php endif; ?>
+        </div>
+    <?php endif; ?>
+</div>
+
+<script type="text/x-magento-init">
+{
+    ".faqs-index": {
+        "Orangecat_Faqs/js/faq-toggle": {}
+    }
+}
+</script>

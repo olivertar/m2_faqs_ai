@@ -1,0 +1,15 @@
+<?xml version="1.0"?>
+<page xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:framework:View/Layout/etc/page_configuration.xsd">
+    <body>
+        <referenceBlock name="faqs.category.view">
+            <action method="setTemplate">
+                <argument name="template" xsi:type="string">Orangecat_Faqs::hyva/category/view.phtml</argument>
+            </action>
+        </referenceBlock>
+        <referenceBlock name="faqs.category.sidebar">
+            <action method="setTemplate">
+                <argument name="template" xsi:type="string">Orangecat_Faqs::hyva/category/sidebar.phtml</argument>
+            </action>
+        </referenceBlock>
+    </body>
+</page>

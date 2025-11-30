@@ -1,0 +1,32 @@
+<?xml version="1.0"?>
+<!--
+/**
+ * Copyright © Orangecat. All rights reserved.
+ * See LICENSE.txt for license details.
+ */
+-->
+<page xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:framework:View/Layout/etc/page_configuration.xsd">
+    <body>
+        <referenceBlock name="product.info.details">
+            <block class="Orangecat\Faqs\Block\Product\Faq" 
+                   name="product.faqs.tab" 
+                   template="Orangecat_Faqs::product/faq.phtml" 
+                   group="detailed_info"
+                   ifconfig="faqs/general/enabled_faqpdp">
+                <arguments>
+                    <argument name="title" xsi:type="helper" helper="Orangecat\Faqs\Helper\Data::getLinkLabel"/>
+                    <argument name="sort_order" xsi:type="string">50</argument>
+                </arguments>
+            </block>
+        </referenceBlock>
+        
+        <!-- FAQ Structured Data (JSON-LD) - Independent from tab -->
+        <referenceBlock name="product.info.main">
+            <block class="Orangecat\Faqs\Block\Product\Faq" 
+                   name="product.faqs.structured.data" 
+                   template="Orangecat_Faqs::product/structured-data.phtml"
+                   ifconfig="faqs/general/enabled_faqfeed"
+                   after="-"/>
+        </referenceBlock>
+    </body>
+</page>

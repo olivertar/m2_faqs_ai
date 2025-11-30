@@ -1,0 +1,132 @@
+<?php
+/**
+ * Copyright © Orangecat. All rights reserved.
+ * See COPYING.txt for license details.
+ */
+
+// @codingStandardsIgnoreFile
+?>
+    <button id="generate_feed_btn"
+            type="button"
+            class="scalable action-default"
+            data-mage-init='{"feedGenerator":{"ajaxUrl":"<?= $block->escapeUrl($block->getAjaxUrl()) ?>","formKey":"<?= $block->escapeHtml($block->getFormKey()) ?>"}}'>
+        <span><?= $block->escapeHtml($block->getButtonLabel()) ?></span>
+    </button>
+
+    <script type="text/x-magento-init">
+        {
+            "#generate_feed_btn": {
+                "feedGenerator": {
+                    "ajaxUrl": "<?= $block->escapeUrl($block->getAjaxUrl()) ?>",
+            "formKey": "<?= $block->escapeHtml($block->getFormKey()) ?>"
+        }
+    }
+}
+    </script>
+
+    <script>
+        define([
+            'jquery',
+            'Magento_Ui/js/modal/alert',
+            'mage/translate',
+            'jquery/ui'
+        ], function ($, alert, $t) {
+            'use strict';
+
+            $.widget('mage.feedGenerator', {
+                options: {
+                    ajaxUrl: '',
+                    formKey: ''
+                },
+
+                /**
+                 * Widget initialization
+                 * @private
+                 */
+                _create: function () {
+                    this._bind();
+                },
+
+                /**
+                 * Bind events
+                 * @private
+                 */
+                _bind: function () {
+                    this.element.on('click', $.proxy(this._generateFeed, this));
+                },
+
+                /**
+                 * Generate feed via AJAX
+                 * @private
+                 */
+                _generateFeed: function () {
+                    var self = this;
+
+                    if (!this.options.ajaxUrl) {
+                        alert({
+                            content: $t('Ajax URL is not configured.')
+                        });
+                        return;
+                    }
+
+                    $.ajax({
+                        url: this.options.ajaxUrl,
+                        type: 'POST',
+                        dataType: 'json',
+                        data: {
+                            form_key: this.options.formKey
+                        },
+                        showLoader: true,
+                        success: function (response) {
+                            if (response.success) {
+                                alert({
+                                    title: $t('Success'),
+                                    content: response.message || $t('Feed generated successfully.')
+                                });
+                                location.reload();
+                            } else {
+                                alert({
+                                    title: $t('Error'),
+                                    content: response.message || $t('An error occurred while generating the feed.')
+                                });
+                            }
+                        },
+                        error: function (xhr, status, error) {
+                            alert({
+                                title: $t('Error'),
+                                content: $t('An error occurred while generating the feed. Please try again.')
+                            });
+                            console.error('Feed generation error:', error);
+                        }
+                    });
+                }
+            });
+
+            return $.mage.feedGenerator;
+        });
+    </script>
+
+<?php $feeds = $block->getFeedUrls(); ?>
+<?php if (!empty($feeds)): ?>
+    <div class="admin__field-note admin__field-note--info" style="margin-top: 15px;">
+        <strong><?= $block->escapeHtml(__('Generated Feeds:')) ?></strong><br/>
+        <ul class="admin__field-note-list">
+            <?php foreach ($feeds as $store => $url): ?>
+                <li class="admin__field-note-item">
+                    <span class="admin__field-note-icon">✔</span>
+                    <strong><?= $block->escapeHtml($store) ?></strong>
+                    →
+                    <a href="<?= $block->escapeUrl($url) ?>"
+                       target="_blank"
+                       class="admin__field-note-link">
+                        <?= $block->escapeHtml($url) ?>
+                    </a>
+                </li>
+            <?php endforeach; ?>
+        </ul>
+    </div>
+<?php else: ?>
+    <div class="admin__field-note admin__field-note--warning" style="margin-top: 15px;">
+        <?= $block->escapeHtml(__('No feeds have been generated yet.')) ?>
+    </div>
+<?php endif; ?>

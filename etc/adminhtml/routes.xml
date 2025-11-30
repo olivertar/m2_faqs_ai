@@ -1,0 +1,16 @@
+<?xml version="1.0"?>
+<!--
+/**
+ * Copyright © Orangecat. All rights reserved.
+ * See COPYING.txt for license details.
+ */
+-->
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="urn:magento:framework:App/etc/routes.xsd">
+    <!-- Admin router configuration for Faqs module -->
+    <router id="admin">
+        <route id="faqs" frontName="faqs">
+            <module name="Orangecat_Faqs"/>
+        </route>
+    </router>
+</config>

@@ -1,0 +1,94 @@
+<?php
+/**
+ * @var $block \Orangecat\Faqs\Block\Adminhtml\Faq\Edit\Tab\Renderer\StoreViewField
+ */
+$element = $block->getElement();
+if (!$element) {
+    echo '<!-- Element not found -->';
+    return;
+}
+$elementId = $element->getHtmlId();
+$fieldCode = $block->getFieldCode();
+$canUseDefault = $block->canDisplayUseDefault();
+$isUsingDefault = $block->usedDefault();
+$defaultValue = $block->getDefaultValue();
+?>
+
+<?php $block->checkFieldDisable() ?>
+
+<div class="admin__field field field-<?= $escaper->escapeHtmlAttr($element->getId()) ?> <?= $escaper->escapeHtmlAttr($element->getCssClass()) ?> <?= $element->getRequired() ? 'required' : '' ?>" data-debug="field-rendered">
+    <?= $element->getLabelHtml() ?>
+    <div class="admin__field-control control">
+        <?= /* @noEscape */ $element->getElementHtml() ?>
+        <?php if ($element->getNote()): ?>
+            <div class="note admin__field-note"><?= $escaper->escapeHtml($element->getNote()) ?></div>
+        <?php endif; ?>
+    </div>
+    
+    <?php if ($canUseDefault): ?>
+    <div class="field-service">
+        <label for="<?= $escaper->escapeHtmlAttr($elementId) ?>_default" class="choice use-default">
+            <input type="checkbox"
+                   name="use_default[]"
+                   class="use-default-control"
+                   id="<?= $escaper->escapeHtmlAttr($elementId) ?>_default"
+                   value="<?= $escaper->escapeHtmlAttr($fieldCode) ?>"
+                   <?= $isUsingDefault ? 'checked="checked"' : '' ?>
+                   data-default-value="<?= $escaper->escapeHtmlAttr($defaultValue) ?>"
+                   data-element-id="<?= $escaper->escapeHtmlAttr($elementId) ?>"
+                   onchange="toggleUseDefault(this)"/>
+            <span class="use-default-label"><?= $escaper->escapeHtml(__('Use Default Value')) ?></span>
+        </label>
+    </div>
+    <?php endif; ?>
+</div>
+
+<script>
+require([
+    'jquery'
+], function($) {
+    'use strict';
+    
+    window.toggleUseDefault = function(checkbox) {
+        var $checkbox = $(checkbox);
+        var elementId = $checkbox.data('element-id');
+        var defaultValue = $checkbox.data('default-value');
+        var $element = $('#' + elementId);
+        
+        if ($checkbox.is(':checked')) {
+            // Using default: disable field and set default value
+            $element.prop('disabled', true);
+            
+            // Handle different field types
+            if ($element.hasClass('admin__control-text') || $element.is('input[type="text"]')) {
+                $element.val(defaultValue);
+            } else if ($element.hasClass('textarea') || $element.is('textarea')) {
+                $element.val(defaultValue);
+            }
+            
+            // Handle WYSIWYG editor if present
+            if (typeof tinyMCE !== 'undefined') {
+                var editor = tinyMCE.get(elementId);
+                if (editor) {
+                    editor.setContent(defaultValue || '');
+                    editor.setMode('readonly');
+                }
+            }
+            
+            $element.addClass('disabled');
+        } else {
+            // Not using default: enable field
+            $element.prop('disabled', false);
+            $element.removeClass('disabled');
+            
+            // Handle WYSIWYG editor if present
+            if (typeof tinyMCE !== 'undefined') {
+                var editor = tinyMCE.get(elementId);
+                if (editor) {
+                    editor.setMode('design');
+                }
+            }
+        }
+    };
+});
+</script>

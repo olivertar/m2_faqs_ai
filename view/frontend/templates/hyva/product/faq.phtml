@@ -1,0 +1,47 @@
+<?php
+/**
+ * @var \Orangecat\Faqs\Block\Product\Faq $block
+ * @var \Magento\Framework\Escaper $escaper
+ */
+$faqs = $block->getFaqs();
+
+// Only render if there are FAQs (canShowTab check)
+if (!$block->canShowTab()) {
+    return;
+}
+?>
+
+<div class="product-faqs-accordion" x-data="faqAccordion()">
+    <?php foreach ($faqs as $faq): ?>
+        <?php $faqId = 'faq-' . $faq->getId(); ?>
+        <article class="faq-item bg-white border border-gray-200 rounded-md mb-3 overflow-hidden" 
+            itemscope 
+            itemtype="https://schema.org/Question"
+        >
+            <h3 class="m-0">
+                <button 
+                    type="button" 
+                    class="faq-toggle bg-white hover:bg-gray-50 focus:bg-gray-50 border-0 cursor-pointer text-left w-full px-4 py-4 text-base font-semibold text-gray-800 flex items-center gap-2"
+                    @click="toggle('<?= $escaper->escapeHtmlAttr($faqId) ?>')"
+                    :aria-expanded="isOpen('<?= $escaper->escapeHtmlAttr($faqId) ?>').toString()"
+                >
+                    <span class="toggle-icon text-blue-600 text-xl font-bold flex-shrink-0 inline-block transition-transform duration-300 ease-in-out" :class="{ 'rotate-90': isOpen('<?= $escaper->escapeHtmlAttr($faqId) ?>') }">›</span>
+                    <?= $escaper->escapeHtml($faq->getQuestion()) ?>
+                </button>
+            </h3>
+            <div 
+                class="faq-answer py-3 px-3 bg-gray-50 border-t-2 border-blue-600 leading-relaxed text-gray-600" 
+                itemprop="acceptedAnswer" 
+                itemscope 
+                itemtype="https://schema.org/Answer"
+                x-show="isOpen('<?= $escaper->escapeHtmlAttr($faqId) ?>')"
+                x-collapse
+                style="display: none;"
+            >
+                <div itemprop="text">
+                    <?= /* @noEscape */ $faq->getData('answer') ?>
+                </div>
+            </div>
+        </article>
+    <?php endforeach; ?>
+</div>
