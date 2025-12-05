@@ -1,0 +1,41 @@
+# Copyright © Orangecat. All rights reserved.
+# See COPYING.txt for license details.
+
+interface ProductInterface {
+    faqs(
+        type: OrangecatFaqType @doc(description: "Filter FAQs by type: PDP (visible to user) or FEED (for structured data)")
+    ): [OrangecatFaq] @doc(description: "FAQs assigned to the product") @resolver(class: "Orangecat\\Faqs\\Model\\Resolver\\Product\\Faqs")
+}
+
+enum OrangecatFaqType {
+    PDP @doc(description: "FAQs visible on Product Detail Page")
+    FEED @doc(description: "FAQs for structured data/feed")
+    ALL @doc(description: "All enabled FAQs regardless of type")
+}
+
+type OrangecatFaq @doc(description: "FAQ details") {
+    faq_id: Int @doc(description: "The ID of the FAQ")
+    question: String @doc(description: "The question text")
+    answer: String @doc(description: "The answer text (HTML)")
+    position: Int @doc(description: "Position of the FAQ relative to the product")
+    pdp: Boolean @doc(description: "Whether FAQ is visible on PDP")
+    in_feed: Boolean @doc(description: "Whether FAQ is included in feed/structured data")
+}
+
+type Query {
+    orangecatFaqCategories(
+        parent_id: Int @doc(description: "Filter by parent category ID. Use 0 or null for root categories")
+    ): [OrangecatFaqCategory] @doc(description: "Get FAQ categories") @resolver(class: "Orangecat\\Faqs\\Model\\Resolver\\Categories")
+}
+
+type OrangecatFaqCategory @doc(description: "FAQ Category details") {
+    category_id: Int @doc(description: "The ID of the category")
+    name: String @doc(description: "Category name")
+    description: String @doc(description: "Category description")
+    url_key: String @doc(description: "URL key for the category")
+    position: Int @doc(description: "Position of the category")
+    level: Int @doc(description: "Level in the category tree")
+    parent_id: Int @doc(description: "Parent category ID")
+    children: [OrangecatFaqCategory] @doc(description: "Child categories") @resolver(class: "Orangecat\\Faqs\\Model\\Resolver\\Category\\Children")
+    faqs: [OrangecatFaq] @doc(description: "FAQs in this category") @resolver(class: "Orangecat\\Faqs\\Model\\Resolver\\Category\\Faqs")
+}

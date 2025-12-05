@@ -351,4 +351,243 @@
             </tbody>
         </table>
     </div>
+
+    <div class="manual-section">
+        <h3>8. GraphQL API (Headless)</h3>
+        <p>The module provides a complete GraphQL API for headless frontends (PWA, React, Vue, etc.). This allows you to fetch FAQs for products and the FAQ section programmatically.</p>
+        
+        <div class="tip-box">
+            <strong>Store Context:</strong> To get translations for a specific store, include the <code>Store</code> HTTP header with the store code (e.g., <code>Store: spain</code>). If omitted, the default store is used.
+        </div>
+
+        <div class="step-list">
+            <div class="step-item">
+                <h4 class="step-label"><span class="step-number">1</span> Product FAQs</h4>
+                <div class="step-content">
+                    <p>Fetch FAQs assigned to a product. You can filter by type:</p>
+                    <ul>
+                        <li><strong>PDP</strong>: FAQs visible on the Product Detail Page</li>
+                        <li><strong>FEED</strong>: FAQs for structured data/JSON-LD</li>
+                        <li><strong>ALL</strong>: All enabled FAQs (default)</li>
+                    </ul>
+                    
+                    <p><strong>Get all FAQs for a product:</strong></p>
+                    <pre style="background: #f5f5f5; padding: 10px; border-radius: 4px; overflow-x: auto;">query {
+  products(filter: { sku: { eq: "YOUR-SKU" } }) {
+    items {
+      sku
+      name
+      faqs {
+        faq_id
+        question
+        answer
+        position
+        pdp
+        in_feed
+      }
+    }
+  }
+}</pre>
+
+                    <p><strong>Get only PDP FAQs:</strong></p>
+                    <pre style="background: #f5f5f5; padding: 10px; border-radius: 4px; overflow-x: auto;">query {
+  products(filter: { sku: { eq: "YOUR-SKU" } }) {
+    items {
+      sku
+      name
+      faqs(type: PDP) {
+        faq_id
+        question
+        answer
+        position
+      }
+    }
+  }
+}</pre>
+
+                    <p><strong>Get only FEED FAQs (for structured data):</strong></p>
+                    <pre style="background: #f5f5f5; padding: 10px; border-radius: 4px; overflow-x: auto;">query {
+  products(filter: { sku: { eq: "YOUR-SKU" } }) {
+    items {
+      sku
+      name
+      faqs(type: FEED) {
+        faq_id
+        question
+        answer
+        position
+      }
+    }
+  }
+}</pre>
+                </div>
+            </div>
+
+            <div class="step-item">
+                <h4 class="step-label"><span class="step-number">2</span> FAQ Categories</h4>
+                <div class="step-content">
+                    <p>Fetch the FAQ category tree with their associated questions.</p>
+                    
+                    <p><strong>Get all categories with FAQs:</strong></p>
+                    <pre style="background: #f5f5f5; padding: 10px; border-radius: 4px; overflow-x: auto;">query {
+  orangecatFaqCategories {
+    category_id
+    name
+    description
+    url_key
+    position
+    level
+    parent_id
+    faqs {
+      faq_id
+      question
+      answer
+      position
+    }
+  }
+}</pre>
+
+                    <p><strong>Get categories with nested children:</strong></p>
+                    <pre style="background: #f5f5f5; padding: 10px; border-radius: 4px; overflow-x: auto;">query {
+  orangecatFaqCategories {
+    category_id
+    name
+    url_key
+    faqs {
+      question
+      answer
+    }
+    children {
+      category_id
+      name
+      url_key
+      faqs {
+        question
+        answer
+      }
+    }
+  }
+}</pre>
+
+                    <p><strong>Get children of a specific category:</strong></p>
+                    <pre style="background: #f5f5f5; padding: 10px; border-radius: 4px; overflow-x: auto;">query {
+  orangecatFaqCategories(parent_id: 1) {
+    category_id
+    name
+    faqs {
+      question
+      answer
+    }
+  }
+}</pre>
+                </div>
+            </div>
+
+            <div class="step-item">
+                <h4 class="step-label"><span class="step-number">3</span> Available Fields</h4>
+                <div class="step-content">
+                    <p><strong>OrangecatFaq Type:</strong></p>
+                    <table class="config-table">
+                        <thead>
+                            <tr>
+                                <th>Field</th>
+                                <th>Type</th>
+                                <th>Description</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>faq_id</strong></td>
+                                <td>Int</td>
+                                <td>Unique FAQ identifier</td>
+                            </tr>
+                            <tr>
+                                <td><strong>question</strong></td>
+                                <td>String</td>
+                                <td>Question text (translated)</td>
+                            </tr>
+                            <tr>
+                                <td><strong>answer</strong></td>
+                                <td>String</td>
+                                <td>Answer text with HTML (translated)</td>
+                            </tr>
+                            <tr>
+                                <td><strong>position</strong></td>
+                                <td>Int</td>
+                                <td>Display position</td>
+                            </tr>
+                            <tr>
+                                <td><strong>pdp</strong></td>
+                                <td>Boolean</td>
+                                <td>Show on Product Detail Page</td>
+                            </tr>
+                            <tr>
+                                <td><strong>in_feed</strong></td>
+                                <td>Boolean</td>
+                                <td>Include in structured data feed</td>
+                            </tr>
+                        </tbody>
+                    </table>
+
+                    <p><strong>OrangecatFaqCategory Type:</strong></p>
+                    <table class="config-table">
+                        <thead>
+                            <tr>
+                                <th>Field</th>
+                                <th>Type</th>
+                                <th>Description</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>category_id</strong></td>
+                                <td>Int</td>
+                                <td>Unique category identifier</td>
+                            </tr>
+                            <tr>
+                                <td><strong>name</strong></td>
+                                <td>String</td>
+                                <td>Category name (translated)</td>
+                            </tr>
+                            <tr>
+                                <td><strong>description</strong></td>
+                                <td>String</td>
+                                <td>Category description (translated)</td>
+                            </tr>
+                            <tr>
+                                <td><strong>url_key</strong></td>
+                                <td>String</td>
+                                <td>URL key for the category</td>
+                            </tr>
+                            <tr>
+                                <td><strong>position</strong></td>
+                                <td>Int</td>
+                                <td>Display position</td>
+                            </tr>
+                            <tr>
+                                <td><strong>level</strong></td>
+                                <td>Int</td>
+                                <td>Depth level in category tree</td>
+                            </tr>
+                            <tr>
+                                <td><strong>parent_id</strong></td>
+                                <td>Int</td>
+                                <td>Parent category ID</td>
+                            </tr>
+                            <tr>
+                                <td><strong>faqs</strong></td>
+                                <td>[OrangecatFaq]</td>
+                                <td>FAQs in this category</td>
+                            </tr>
+                            <tr>
+                                <td><strong>children</strong></td>
+                                <td>[OrangecatFaqCategory]</td>
+                                <td>Child categories</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
 </div>

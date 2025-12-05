@@ -351,4 +351,243 @@
             </tbody>
         </table>
     </div>
+
+    <div class="manual-section">
+        <h3>8. API GraphQL (Headless)</h3>
+        <p>El mòdul proporciona una API GraphQL completa per a frontends headless (PWA, React, Vue, etc.). Això us permet obtenir FAQs per a productes i la secció de FAQ de forma programàtica.</p>
+        
+        <div class="tip-box">
+            <strong>Context de Botiga:</strong> Per obtenir traduccions d'una botiga específica, incloeu la capçalera HTTP <code>Store</code> amb el codi de la botiga (per exemple, <code>Store: spain</code>). Si s'omet, s'utilitza la botiga per defecte.
+        </div>
+
+        <div class="step-list">
+            <div class="step-item">
+                <h4 class="step-label"><span class="step-number">1</span> FAQs de Producte</h4>
+                <div class="step-content">
+                    <p>Obteniu les FAQs assignades a un producte. Podeu filtrar per tipus:</p>
+                    <ul>
+                        <li><strong>PDP</strong>: FAQs visibles a la Pàgina de Detall del Producte</li>
+                        <li><strong>FEED</strong>: FAQs per a dades estructurades/JSON-LD</li>
+                        <li><strong>ALL</strong>: Totes les FAQs habilitades (per defecte)</li>
+                    </ul>
+                    
+                    <p><strong>Obtenir totes les FAQs d'un producte:</strong></p>
+                    <pre style="background: #f5f5f5; padding: 10px; border-radius: 4px; overflow-x: auto;">query {
+  products(filter: { sku: { eq: "EL-TEU-SKU" } }) {
+    items {
+      sku
+      name
+      faqs {
+        faq_id
+        question
+        answer
+        position
+        pdp
+        in_feed
+      }
+    }
+  }
+}</pre>
+
+                    <p><strong>Obtenir només FAQs de PDP:</strong></p>
+                    <pre style="background: #f5f5f5; padding: 10px; border-radius: 4px; overflow-x: auto;">query {
+  products(filter: { sku: { eq: "EL-TEU-SKU" } }) {
+    items {
+      sku
+      name
+      faqs(type: PDP) {
+        faq_id
+        question
+        answer
+        position
+      }
+    }
+  }
+}</pre>
+
+                    <p><strong>Obtenir només FAQs de FEED (per a dades estructurades):</strong></p>
+                    <pre style="background: #f5f5f5; padding: 10px; border-radius: 4px; overflow-x: auto;">query {
+  products(filter: { sku: { eq: "EL-TEU-SKU" } }) {
+    items {
+      sku
+      name
+      faqs(type: FEED) {
+        faq_id
+        question
+        answer
+        position
+      }
+    }
+  }
+}</pre>
+                </div>
+            </div>
+
+            <div class="step-item">
+                <h4 class="step-label"><span class="step-number">2</span> Categories de FAQ</h4>
+                <div class="step-content">
+                    <p>Obteniu l'arbre de categories de FAQ amb les seves preguntes associades.</p>
+                    
+                    <p><strong>Obtenir totes les categories amb FAQs:</strong></p>
+                    <pre style="background: #f5f5f5; padding: 10px; border-radius: 4px; overflow-x: auto;">query {
+  orangecatFaqCategories {
+    category_id
+    name
+    description
+    url_key
+    position
+    level
+    parent_id
+    faqs {
+      faq_id
+      question
+      answer
+      position
+    }
+  }
+}</pre>
+
+                    <p><strong>Obtenir categories amb fills niats:</strong></p>
+                    <pre style="background: #f5f5f5; padding: 10px; border-radius: 4px; overflow-x: auto;">query {
+  orangecatFaqCategories {
+    category_id
+    name
+    url_key
+    faqs {
+      question
+      answer
+    }
+    children {
+      category_id
+      name
+      url_key
+      faqs {
+        question
+        answer
+      }
+    }
+  }
+}</pre>
+
+                    <p><strong>Obtenir fills d'una categoria específica:</strong></p>
+                    <pre style="background: #f5f5f5; padding: 10px; border-radius: 4px; overflow-x: auto;">query {
+  orangecatFaqCategories(parent_id: 1) {
+    category_id
+    name
+    faqs {
+      question
+      answer
+    }
+  }
+}</pre>
+                </div>
+            </div>
+
+            <div class="step-item">
+                <h4 class="step-label"><span class="step-number">3</span> Camps Disponibles</h4>
+                <div class="step-content">
+                    <p><strong>Tipus OrangecatFaq:</strong></p>
+                    <table class="config-table">
+                        <thead>
+                            <tr>
+                                <th>Camp</th>
+                                <th>Tipus</th>
+                                <th>Descripció</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>faq_id</strong></td>
+                                <td>Int</td>
+                                <td>Identificador únic de la FAQ</td>
+                            </tr>
+                            <tr>
+                                <td><strong>question</strong></td>
+                                <td>String</td>
+                                <td>Text de la pregunta (traduït)</td>
+                            </tr>
+                            <tr>
+                                <td><strong>answer</strong></td>
+                                <td>String</td>
+                                <td>Text de la resposta amb HTML (traduït)</td>
+                            </tr>
+                            <tr>
+                                <td><strong>position</strong></td>
+                                <td>Int</td>
+                                <td>Posició de visualització</td>
+                            </tr>
+                            <tr>
+                                <td><strong>pdp</strong></td>
+                                <td>Boolean</td>
+                                <td>Mostrar a Pàgina de Detall del Producte</td>
+                            </tr>
+                            <tr>
+                                <td><strong>in_feed</strong></td>
+                                <td>Boolean</td>
+                                <td>Incloure al feed de dades estructurades</td>
+                            </tr>
+                        </tbody>
+                    </table>
+
+                    <p><strong>Tipus OrangecatFaqCategory:</strong></p>
+                    <table class="config-table">
+                        <thead>
+                            <tr>
+                                <th>Camp</th>
+                                <th>Tipus</th>
+                                <th>Descripció</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>category_id</strong></td>
+                                <td>Int</td>
+                                <td>Identificador únic de la categoria</td>
+                            </tr>
+                            <tr>
+                                <td><strong>name</strong></td>
+                                <td>String</td>
+                                <td>Nom de la categoria (traduït)</td>
+                            </tr>
+                            <tr>
+                                <td><strong>description</strong></td>
+                                <td>String</td>
+                                <td>Descripció de la categoria (traduït)</td>
+                            </tr>
+                            <tr>
+                                <td><strong>url_key</strong></td>
+                                <td>String</td>
+                                <td>Clau URL de la categoria</td>
+                            </tr>
+                            <tr>
+                                <td><strong>position</strong></td>
+                                <td>Int</td>
+                                <td>Posició de visualització</td>
+                            </tr>
+                            <tr>
+                                <td><strong>level</strong></td>
+                                <td>Int</td>
+                                <td>Nivell de profunditat a l'arbre de categories</td>
+                            </tr>
+                            <tr>
+                                <td><strong>parent_id</strong></td>
+                                <td>Int</td>
+                                <td>ID de la categoria pare</td>
+                            </tr>
+                            <tr>
+                                <td><strong>faqs</strong></td>
+                                <td>[OrangecatFaq]</td>
+                                <td>FAQs en aquesta categoria</td>
+                            </tr>
+                            <tr>
+                                <td><strong>children</strong></td>
+                                <td>[OrangecatFaqCategory]</td>
+                                <td>Categories filles</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
 </div>

@@ -128,6 +128,9 @@ class Collection extends AbstractCollection implements FaqSearchResultInterface
      */
     public function addStoreData(int $storeId): self
     {
+        // Set the store ID for _afterLoad to use
+        $this->_overrideStoreId = $storeId;
+        
         // Join with default store (store_id = 0)
         $this->getSelect()->joinLeft(
             ['faq_store_default' => $this->getTable('faqs_faq_store')],

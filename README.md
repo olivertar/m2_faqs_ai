@@ -43,6 +43,51 @@ You can configure the module settings in **Stores > Configuration > Orange Cat >
 *   **Show FAQ Link in Top Menu**: Add a link to the FAQs in the main navigation menu.
 *   **Show FAQ Link in Footer Links**: Add a link to the FAQs in the footer.
 
+## GraphQL API (Headless)
+
+The module provides a complete **GraphQL API** for headless frontends (PWA Studio, React, Vue, etc.):
+
+### Product FAQs
+Fetch FAQs assigned to products with type filtering:
+- `PDP`: FAQs visible on Product Detail Page
+- `FEED`: FAQs for structured data/JSON-LD
+- `ALL`: All enabled FAQs (default)
+
+```graphql
+query {
+  products(filter: { sku: { eq: "YOUR-SKU" } }) {
+    items {
+      faqs(type: PDP) {
+        faq_id
+        question
+        answer
+        position
+      }
+    }
+  }
+}
+```
+
+### FAQ Categories
+Fetch the full FAQ category tree with nested children:
+
+```graphql
+query {
+  orangecatFaqCategories {
+    category_id
+    name
+    url_key
+    faqs { question answer }
+    children {
+      name
+      faqs { question answer }
+    }
+  }
+}
+```
+
+> **Store Context**: Include the `Store` HTTP header (e.g., `Store: spain`) to get translations for a specific store view.
+
 ## For Developers
 
 ### Structured Data
